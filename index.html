@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ExcelWeb — Spreadsheet</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- SheetJS Library for Excel (.xlsx / .xls) Import & Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -176,13 +177,17 @@
       <input id="workbookTitle" type="text" value="My Spreadsheet" aria-label="Workbook title"
         class="bg-transparent text-white font-semibold text-sm px-1.5 py-0.5 rounded hover:bg-white/10 focus:bg-white/20 focus:outline-none w-36 sm:w-48 truncate" />
     </div>
-    <div class="flex items-center gap-1.5 shrink-0">
+    <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
       <label class="cursor-pointer bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition">
-        Import CSV
-        <input id="csvImportInput" type="file" accept=".csv" class="hidden" />
+        Import Excel / CSV
+        <input id="fileImportInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
       </label>
-      <button id="btnExportCsv" type="button"
+      <button id="btnExportXlsx" type="button"
         class="bg-white text-[#107c41] hover:bg-gray-100 text-xs px-2.5 py-1 rounded font-semibold transition">
+        Export Excel (.xlsx)
+      </button>
+      <button id="btnExportCsv" type="button"
+        class="bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition">
         Export CSV
       </button>
       <button id="btnClearSheet" type="button"
@@ -1043,6 +1048,45 @@
       bar.appendChild(addBtn);
     }
 
+    // Export Excel (.xlsx)
+    document.getElementById("btnExportXlsx").addEventListener("click", () => {
+      if (typeof XLSX === "undefined") {
+        showToast("Excel library loading error");
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      workbook.sheets.forEach((sheet) => {
+        const aoa = [];
+        let maxR = 0, maxC = 0;
+        for (const id in sheet.cells) {
+          const p = parseCellId(id);
+          if (p && sheet.cells[id].raw !== "") {
+            if (p.r > maxR) maxR = p.r;
+            if (p.c > maxC) maxC = p.c;
+          }
+        }
+        for (let r = 0; r <= maxR; r++) {
+          const row = [];
+          for (let c = 0; c <= maxC; c++) {
+            const id = cellId(r, c);
+            const raw = sheet.cells[id]?.raw ?? "";
+            if (typeof raw === "string" && raw.startsWith("=")) {
+              row.push({ f: raw.slice(1) });
+            } else {
+              const val = evaluateCell(id, sheet);
+              row.push(val);
+            }
+          }
+          aoa.push(row);
+        }
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        XLSX.utils.book_append_sheet(wb, ws, sheet.name || "Sheet");
+      });
+      const fileName = (workbook.title || "Spreadsheet").replace(/[\\/:*?"<>|]/g, "_") + ".xlsx";
+      XLSX.writeFile(wb, fileName);
+      showToast("Exported Excel (.xlsx)");
+    });
+
     // Export CSV
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       const sheet = currentSheet();
@@ -1077,32 +1121,85 @@
       showToast("Exported CSV");
     });
 
-    // Import CSV
-    document.getElementById("csvImportInput").addEventListener("change", (e) => {
+    // Import Excel (.xlsx, .xls) & CSV
+    document.getElementById("fileImportInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pushUndo();
-        const text = ev.target.result;
-        const rows = text.split(/\r?\n/);
-        const sheet = currentSheet();
-        sheet.cells = {};
-        rows.forEach((line, r) => {
-          if (r >= NUM_ROWS || !line.trim()) return;
-          const cols = line.split(",");
-          cols.forEach((val, c) => {
-            if (c < NUM_COLS) {
-              const cleaned = val.replace(/^"|"$/g, "").trim();
-              if (cleaned !== "") sheet.cells[cellId(r, c)] = { raw: cleaned };
+      const ext = file.name.split('.').pop().toLowerCase();
+
+      if (ext === "xlsx" || ext === "xls") {
+        if (typeof XLSX === "undefined") {
+          showToast("Excel library not loaded");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const wb = XLSX.read(data, { type: "array" });
+            pushUndo();
+            workbook.sheets = wb.SheetNames.map((name) => {
+              const ws = wb.Sheets[name];
+              const cells = {};
+              const range = XLSX.utils.decode_range(ws["!ref"] || "A1");
+              const maxR = Math.min(range.e.r, NUM_ROWS - 1);
+              const maxC = Math.min(range.e.c, NUM_COLS - 1);
+              for (let r = 0; r <= maxR; r++) {
+                for (let c = 0; c <= maxC; c++) {
+                  const addr = XLSX.utils.encode_cell({ r, c });
+                  const cellObj = ws[addr];
+                  if (cellObj) {
+                    const rawVal = cellObj.f ? "=" + cellObj.f : (cellObj.v !== undefined ? String(cellObj.v) : "");
+                    if (rawVal !== "") {
+                      cells[cellId(r, c)] = { raw: rawVal };
+                    }
+                  }
+                }
+              }
+              return { name, cells };
+            });
+            if (workbook.sheets.length === 0) {
+              workbook.sheets = [{ name: "Sheet1", cells: {} }];
             }
+            workbook.activeSheetIndex = 0;
+            workbook.title = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById("workbookTitle").value = workbook.title;
+            activeCell = { r: 0, c: 0 };
+            selectionEnd = { r: 0, c: 0 };
+            saveWorkbook();
+            renderTabs();
+            renderCells();
+            showToast("Excel Imported (.xlsx)");
+          } catch (err) {
+            showToast("Failed to read Excel file");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        // CSV Import
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pushUndo();
+          const text = ev.target.result;
+          const rows = text.split(/\r?\n/);
+          const sheet = currentSheet();
+          sheet.cells = {};
+          rows.forEach((line, r) => {
+            if (r >= NUM_ROWS || !line.trim()) return;
+            const cols = line.split(",");
+            cols.forEach((val, c) => {
+              if (c < NUM_COLS) {
+                const cleaned = val.replace(/^"|"$/g, "").trim();
+                if (cleaned !== "") sheet.cells[cellId(r, c)] = { raw: cleaned };
+              }
+            });
           });
-        });
-        saveWorkbook();
-        renderCells();
-        showToast("CSV Imported");
-      };
-      reader.readAsText(file);
+          saveWorkbook();
+          renderCells();
+          showToast("CSV Imported");
+        };
+        reader.readAsText(file);
+      }
       e.target.value = "";
     });
 
@@ -1139,4 +1236,3 @@
   </script>
 </body>
 </html>
-```
