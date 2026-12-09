@@ -1,26 +1,187 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExcelWeb — Spreadsheet</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <!-- SheetJS Library for Excel (.xlsx / .xls) Import & Export -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Excel Alternative — Spreadsheet</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230A5C2F'/%3E%3Cstop offset='60%25' stop-color='%23107C41'/%3E%3Cstop offset='100%25' stop-color='%23169952'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='22' fill='url(%23g)'/%3E%3Crect x='27' y='29' width='54' height='50' rx='4' fill='%23FFFFFF'/%3E%3Crect x='32' y='34' width='44' height='9' fill='%230B5E31'/%3E%3Crect x='32' y='47' width='20' height='9' fill='%23107C41'/%3E%3Crect x='56' y='47' width='20' height='9' fill='%23A7F3D0'/%3E%3Crect x='32' y='60' width='20' height='9' fill='%23A7F3D0'/%3E%3Crect x='56' y='60' width='20' height='9' fill='%23107C41'/%3E%3Crect x='32' y='72' width='44' height='3' fill='%23D1FAE5'/%3E%3C/svg%3E" />
   <style>
+    :root {
+      --emerald-primary: #107c41;
+      --emerald-dark: #0b5e31;
+      --emerald-container: #d1fae5;
+      --emerald-on-container: #065f46;
+      --slate-secondary: #4b5563;
+      --slate-background: #f3f4f6;
+      --slate-surface: #ffffff;
+    }
+
     * { box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #f3f4f6;
+      background: var(--slate-background);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; min-height: 0; min-width: 0; }
+    .flex-wrap { flex-wrap: wrap; }
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .h-screen { height: 100vh; height: 100dvh; }
+    .w-screen { width: 100vw; }
+    .h-full { height: 100%; }
+    .h-4 { height: 1rem; }
+    .w-4 { width: 1rem; }
+    .h-7 { height: 1.75rem; }
+    .w-7 { width: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .w-16 { width: 4rem; }
+    .w-36 { width: 9rem; }
+    .w-80 { width: 20rem; }
+    .w-96 { width: 24rem; }
+    .w-px { width: 1px; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .max-w-\[90vw\] { max-width: 90vw; }
+    @media (min-width: 640px) { .sm\:w-48 { width: 12rem; } }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .bottom-10 { bottom: 2.5rem; }
+    .right-4 { right: 1rem; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .relative { position: relative; }
+    .z-50 { z-index: 50; }
+    .hidden { display: none; }
+    .overflow-x-auto { overflow-x: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bg-\[\#107c41\] { background-color: var(--emerald-primary); }
+    .bg-\[\#f8f9fa\] { background-color: #f8f9fa; }
+    .bg-\[\#f3f4f6\] { background-color: var(--slate-background); }
+    .bg-white { background-color: var(--slate-surface); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-transparent { background-color: transparent; }
+    .bg-gray-100 { background-color: #f3f4f6; }
+    .bg-gray-300 { background-color: #d1d5db; }
+    .bg-gray-900 { background-color: #111827; }
+    .bg-red-600 { background-color: #dc2626; }
+    .bg-black\/40 { background-color: rgba(0, 0, 0, 0.4); }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-emerald-600 { background-color: #059669; }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
+    .focus\:bg-white\/20:focus { background-color: rgba(255, 255, 255, 0.2); }
+    .hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+    .hover\:bg-gray-200:hover { background-color: #e5e7eb; }
+    .hover\:bg-red-700:hover { background-color: #b91c1c; }
+    .hover\:bg-red-500\/80:hover { background-color: rgba(239, 68, 68, 0.8); }
+    .hover\:bg-amber-300:hover { background-color: #fcd34d; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .text-white { color: #ffffff; }
+    .text-\[\#107c41\] { color: var(--emerald-primary); }
+    .text-gray-400 { color: #9ca3af; }
+    .text-gray-500 { color: #6b7280; }
+    .text-gray-600 { color: var(--slate-secondary); }
+    .text-gray-700 { color: #374151; }
+    .text-gray-900 { color: #111827; }
+    .text-red-600 { color: #dc2626; }
+    .text-amber-900 { color: #78350f; }
+    .text-emerald-700 { color: #047857; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .font-serif { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .italic { font-style: italic; }
+    .underline { text-decoration-line: underline; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+    .border-0 { border-width: 0; }
+    .border { border: 1px solid #d1d5db; }
+    .border-b { border-bottom: 1px solid #d1d5db; }
+    .border-t { border-top: 1px solid #d1d5db; }
+    .border-gray-200 { border-color: #e5e7eb; }
+    .border-gray-300 { border-color: #d1d5db; }
+    .border-amber-200 { border-color: #fde68a; }
+    .focus\:border-\[\#107c41\]:focus { border-color: var(--emerald-primary); }
+    .focus\:outline-none:focus { outline: none; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .opacity-0 { opacity: 0; }
+    .transition { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-opacity { transition-property: opacity; transition-duration: 200ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+
+    button, input, select { font-family: inherit; }
+    button { border: none; background: transparent; }
+    .toolbar-btn, #selectFormat, header button, header label {
+      -webkit-touch-callout: none;
       user-select: none;
     }
+
+    .brand-icon-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
     .grid-container {
       overflow: auto;
       position: relative;
       background: #ffffff;
+      -webkit-overflow-scrolling: touch;
     }
     table.sheet-table {
       border-collapse: separate;
@@ -30,80 +191,134 @@
     .col-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: #f8f9fa;
-      border-right: 1px solid #d1d5db;
-      border-bottom: 1px solid #d1d5db;
+      z-index: 25;
+      background: #f1f5f9;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
       font-size: 12px;
       font-weight: 600;
-      color: #4b5563;
+      color: #475569;
       text-align: center;
-      height: 26px;
-      min-width: 96px;
-      width: 96px;
+      height: 28px;
       cursor: pointer;
+      overflow: visible;
     }
     .col-header.active-col {
       background: #e6f4ea;
-      color: #107c41;
-      border-bottom: 2px solid #107c41;
+      color: var(--emerald-primary);
+      border-bottom: 2px solid var(--emerald-primary);
+    }
+    .col-resize-handle {
+      position: absolute;
+      top: 0;
+      right: -4px;
+      width: 9px;
+      height: 100%;
+      cursor: col-resize;
+      touch-action: none;
+      z-index: 5;
+    }
+    .col-resize-handle:hover, .col-resize-handle.resizing {
+      background: rgba(16, 124, 65, 0.4);
     }
     .row-header {
       position: sticky;
       left: 0;
-      z-index: 15;
-      background: #f8f9fa;
-      border-right: 1px solid #d1d5db;
-      border-bottom: 1px solid #d1d5db;
+      z-index: 20;
+      background: #f1f5f9;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
       font-size: 12px;
       font-weight: 600;
-      color: #4b5563;
+      color: #475569;
       text-align: center;
       width: 44px;
       min-width: 44px;
-      height: 26px;
+      height: 28px;
       cursor: pointer;
+      overflow: visible;
     }
     .row-header.active-row {
       background: #e6f4ea;
-      color: #107c41;
-      border-right: 2px solid #107c41;
+      color: var(--emerald-primary);
+      border-right: 2px solid var(--emerald-primary);
+    }
+    .row-resize-handle {
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 9px;
+      cursor: row-resize;
+      touch-action: none;
+      z-index: 5;
+    }
+    .row-resize-handle:hover, .row-resize-handle.resizing {
+      background: rgba(16, 124, 65, 0.4);
     }
     .corner-cell {
       position: sticky;
       top: 0;
       left: 0;
-      z-index: 30;
-      background: #f1f3f4;
-      border-right: 1px solid #d1d5db;
-      border-bottom: 1px solid #d1d5db;
+      z-index: 40;
+      background: #e2e8f0;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
       width: 44px;
-      height: 26px;
+      height: 28px;
     }
     td.cell {
-      border-right: 1px solid #e5e7eb;
-      border-bottom: 1px solid #e5e7eb;
-      height: 26px;
-      min-width: 96px;
-      width: 96px;
-      padding: 0 6px;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+      height: 28px;
+      padding: 2px 6px;
       font-size: 13px;
       color: #111827;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      vertical-align: middle;
       position: relative;
       cursor: cell;
       background: #ffffff;
     }
+    td.cell.frozen-cell {
+      position: sticky;
+      background: #ffffff;
+    }
+    .frozen-row-boundary {
+      border-bottom: 2px solid var(--emerald-primary) !important;
+    }
+    .frozen-col-boundary {
+      border-right: 2px solid var(--emerald-primary) !important;
+    }
+    td.cell.wrap-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      overflow: visible;
+      text-overflow: clip;
+      line-height: 1.3;
+      padding-top: 4px;
+      padding-bottom: 4px;
+      height: auto;
+      min-height: 28px;
+    }
     td.cell.in-range {
       background-color: #e8f5ee !important;
     }
+    td.cell.formula-ref-highlight {
+      box-shadow: inset 0 0 0 1.5px #2563eb;
+      background-color: #eff6ff;
+    }
     td.cell.active-cell {
-      outline: 2px solid #107c41;
+      outline: 2px solid var(--emerald-primary);
       outline-offset: -2px;
       z-index: 10;
       background-color: #ffffff;
+    }
+    td.cell.frozen-cell.active-cell {
+      z-index: 19 !important;
     }
     td.cell.active-cell::after {
       content: '';
@@ -112,15 +327,57 @@
       bottom: -3px;
       width: 7px;
       height: 7px;
-      background: #107c41;
+      background: var(--emerald-primary);
       border: 1px solid #fff;
       cursor: crosshair;
       z-index: 12;
     }
+    .long-press-tooltip {
+      position: fixed;
+      z-index: 120;
+      background: #111827;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 5px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 120ms ease;
+    }
+    .long-press-tooltip.hidden {
+      display: none;
+    }
+    .status-ready-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--emerald-container);
+      color: var(--emerald-on-container);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .live-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
+    }
     #cellEditor {
       position: absolute;
       z-index: 25;
-      border: 2px solid #107c41;
+      border: 2px solid var(--emerald-primary);
       outline: none;
       padding: 0 5px;
       font-size: 13px;
@@ -132,120 +389,666 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 28px;
-      min-width: 28px;
+      height: 30px;
+      min-width: 30px;
       padding: 0 6px;
       border-radius: 4px;
       font-size: 12px;
       color: #374151;
       cursor: pointer;
       transition: background 0.15s;
+      white-space: nowrap;
     }
     .toolbar-btn:hover {
       background: #e5e7eb;
     }
     .toolbar-btn.active {
-      background: #d1fae5;
-      color: #065f46;
+      background: var(--emerald-container);
+      color: var(--emerald-on-container);
       font-weight: 600;
+    }
+    .color-swatch-bar {
+      display: block;
+      width: 14px;
+      height: 3px;
+      border-radius: 1px;
+      border: 1px solid #d1d5db;
+    }
+    .borders-popover {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      padding: 4px;
+      z-index: 45;
+      min-width: 164px;
+    }
+    .border-option-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #1f2937;
+      border-radius: 4px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .border-option-btn:hover {
+      background: #ecfdf5;
+      color: var(--emerald-on-container);
+    }
+    .quick-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .quick-bar.hidden {
+      display: none;
+    }
+    .quick-add-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-right: 6px;
+      border-right: 1px solid #cbd5e1;
+    }
+    .quick-add-input {
+      width: 132px;
+      height: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .quick-add-input:focus {
+      outline: none;
+      border-color: var(--emerald-primary);
+    }
+    .quick-add-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      background: var(--emerald-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-add-btn:hover {
+      background: #0d6a37;
+    }
+    .quick-list {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      height: 28px;
+    }
+    .quick-chip-btn {
+      padding: 0 8px;
+      height: 100%;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--emerald-on-container);
+      background: #ecfdf5;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-chip-btn:hover {
+      background: var(--emerald-container);
+    }
+    .quick-chip-act {
+      width: 22px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #475569;
+      border-left: 1px solid #e2e8f0;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .quick-chip-act:hover:not(:disabled) {
+      background: #f1f5f9;
+      color: #111827;
+    }
+    .quick-chip-act:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .quick-chip-act.del:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .ref-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: var(--emerald-on-container);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ref-mode-badge.hidden {
+      display: none;
+    }
+    .formula-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .formula-action-btn.confirm {
+      background: var(--emerald-primary);
+      color: #ffffff;
+    }
+    .formula-action-btn.cancel {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+    }
+    .formula-action-btn.hidden {
+      display: none;
     }
     .sheet-tab {
       padding: 4px 14px;
       font-size: 12px;
       border-right: 1px solid #d1d5db;
       cursor: pointer;
-      background: #f3f4f6;
-      color: #4b5563;
+      background: var(--slate-background);
+      color: var(--slate-secondary);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
     .sheet-tab.active {
       background: #ffffff;
-      color: #107c41;
+      color: var(--emerald-primary);
       font-weight: 600;
-      border-top: 2px solid #107c41;
+      border-top: 2px solid var(--emerald-primary);
+    }
+    .top-chrome-wrapper {
+      flex-shrink: 0;
+      overflow: visible;
+      opacity: 1;
+    }
+    .top-chrome-wrapper.animating {
+      overflow: hidden;
+      transition: max-height 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+    .top-chrome-wrapper.collapsed {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .top-chrome-handle {
+      height: 20px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: ns-resize;
+      touch-action: none;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-touch-callout: none;
+      transition: background 150ms ease;
+    }
+    .top-chrome-handle:hover, .top-chrome-handle.dragging {
+      background: #e2e8f0;
+    }
+    .top-chrome-pill {
+      width: 34px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #94a3b8;
+    }
+    .top-chrome-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.02em;
+    }
+    .fx-menu-btn {
+      height: 28px;
+      min-width: 32px;
+      padding: 0 7px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--emerald-primary);
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .fx-menu-btn:hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .fx-catalog-dialog {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      width: 460px;
+      max-width: 94vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .fx-cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f8fafc;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .fx-cat-pill {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .fx-cat-pill.active {
+      background: var(--emerald-primary);
+      color: #ffffff;
+      border-color: var(--emerald-primary);
+    }
+    .fx-catalog-body {
+      overflow-y: auto;
+      padding: 10px 14px;
+      flex: 1 1 auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .fx-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-on-container);
+      background: #ecfdf5;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 8px 0 6px;
+    }
+    .fx-group-title:first-child {
+      margin-top: 0;
+    }
+    .fx-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 5px;
+    }
+    .fx-item-btn:hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .fx-item-sig {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-primary);
+      white-space: nowrap;
+    }
+    .fx-item-desc {
+      font-size: 11px;
+      color: #4b5563;
+      text-align: right;
     }
   </style>
 </head>
 <body class="flex flex-col h-screen w-screen">
 
-  <!-- Top Green Header -->
-  <header class="bg-[#107c41] text-white px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="w-7 h-7 rounded bg-white/15 flex items-center justify-center font-bold text-sm shrink-0">X</div>
-      <input id="workbookTitle" type="text" value="My Spreadsheet" aria-label="Workbook title"
-        class="bg-transparent text-white font-semibold text-sm px-1.5 py-0.5 rounded hover:bg-white/10 focus:bg-white/20 focus:outline-none w-36 sm:w-48 truncate" />
-    </div>
-    <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
-      <label class="cursor-pointer bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition">
-        Import Excel / CSV
-        <input id="fileImportInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+  <div id="topChromeWrapper" class="top-chrome-wrapper">
+
+    <!-- Top Emerald Header -->
+    <header class="bg-[#107c41] text-white px-3 py-1.5 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- App icon converted directly from ic_launcher_background.xml + ic_launcher_foreground.xml -->
+        <div class="brand-icon-badge" title="Excel Alternative">
+          <svg viewBox="0 0 108 108" width="28" height="28" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandBgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0A5C2F" />
+                <stop offset="60%" stop-color="#107C41" />
+                <stop offset="100%" stop-color="#169952" />
+              </linearGradient>
+            </defs>
+            <rect width="108" height="108" fill="url(#brandBgGrad)" />
+            <path fill="#FFFFFF" d="M31,29 L77,29 C79.2,29 81,30.8 81,33 L81,75 C81,77.2 79.2,79 77,79 L31,79 C28.8,79 27,77.2 27,75 L27,33 C27,30.8 28.8,29 31,29 Z" />
+            <path fill="#0B5E31" d="M32,34 L76,34 L76,43 L32,43 Z" />
+            <path fill="#107C41" d="M32,47 L52,47 L52,56 L32,56 Z" />
+            <path fill="#A7F3D0" d="M56,47 L76,47 L76,56 L56,56 Z" />
+            <path fill="#A7F3D0" d="M32,60 L52,60 L52,69 L32,69 Z" />
+            <path fill="#107C41" d="M56,60 L76,60 L76,69 L56,69 Z" />
+            <path fill="#D1FAE5" d="M32,72 L76,72 L76,75 L32,75 Z" />
+          </svg>
+        </div>
+        <input id="workbookTitle" type="text" value="My Spreadsheet" aria-label="Workbook title"
+          class="bg-transparent text-white font-semibold text-sm px-1.5 py-0.5 rounded hover:bg-white/10 focus:bg-white/20 focus:outline-none w-36 sm:w-48 truncate" />
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <label class="cursor-pointer bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition" data-tooltip="Import Excel or CSV">
+          Import Excel / CSV
+          <input id="fileImportInput" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" />
+        </label>
+        <button id="btnExportXlsx" type="button" data-tooltip="Export Excel (.xlsx)"
+          class="bg-white text-[#107c41] hover:bg-gray-100 text-xs px-2.5 py-1 rounded font-semibold transition cursor-pointer">
+          Export Excel (.xlsx)
+        </button>
+        <button id="btnExportCsv" type="button" data-tooltip="Export CSV"
+          class="bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition cursor-pointer">
+          Export CSV
+        </button>
+        <button id="btnClearSheet" type="button" data-tooltip="Clear Current Sheet"
+          class="bg-white/15 hover:bg-red-500/80 text-white text-xs px-2.5 py-1 rounded font-medium transition cursor-pointer">
+          Clear Sheet
+        </button>
+        <button id="btnComplaint" type="button" data-tooltip="Complaint / WhatsApp"
+          class="bg-amber-400 hover:bg-amber-300 text-gray-900 text-xs px-2.5 py-1 rounded font-bold transition inline-flex items-center gap-1 cursor-pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Complaint</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Formatting Ribbon -->
+    <div class="bg-[#f8f9fa] border-b border-gray-300 px-2 py-1 flex items-center flex-wrap gap-1 shrink-0">
+      <button id="btnUndo" type="button" class="toolbar-btn" title="Undo (Ctrl+Z)" data-tooltip="Undo" aria-label="Undo">↶</button>
+      <button id="btnRedo" type="button" class="toolbar-btn" title="Redo (Ctrl+Y)" data-tooltip="Redo" aria-label="Redo">↷</button>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <button id="btnBold" type="button" class="toolbar-btn font-bold" title="Bold (Ctrl+B)" data-tooltip="Bold" aria-label="Bold">B</button>
+      <button id="btnItalic" type="button" class="toolbar-btn italic" title="Italic (Ctrl+I)" data-tooltip="Italic" aria-label="Italic">I</button>
+      <button id="btnUnderline" type="button" class="toolbar-btn underline" title="Underline (Ctrl+U)" data-tooltip="Underline" aria-label="Underline">U</button>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <label id="labelColorText" class="toolbar-btn gap-1" title="Text Color" data-tooltip="Font Color" aria-label="Text Color">
+        <span class="flex flex-col items-center">
+          <span class="font-bold text-xs" style="line-height:1;">A</span>
+          <span id="swatchText" class="color-swatch-bar" style="background:#111827;"></span>
+        </span>
+        <input id="colorText" type="color" value="#111827" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer" />
       </label>
-      <button id="btnExportXlsx" type="button"
-        class="bg-white text-[#107c41] hover:bg-gray-100 text-xs px-2.5 py-1 rounded font-semibold transition">
-        Export Excel (.xlsx)
+      <label id="labelColorFill" class="toolbar-btn gap-1" title="Cell Fill / Background Color" data-tooltip="Fill Color" aria-label="Fill Color">
+        <span class="flex flex-col items-center">
+          <svg width="13" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M9.5 2.5L3.5 8.5L7.5 12.5L13.5 6.5L9.5 2.5Z"/>
+            <path d="M13 10.5C13 10.5 15 12.2 15 13.4C15 14.3 14.1 15 13 15C11.9 15 11 14.3 11 13.4C11 12.2 13 10.5 13 10.5Z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span id="swatchFill" class="color-swatch-bar" style="background:#ffffff;"></span>
+        </span>
+        <input id="colorFill" type="color" value="#ffffff" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer" />
+      </label>
+      <button id="btnClearFill" type="button" class="toolbar-btn text-xs" title="Reset Fill Color" data-tooltip="Clear Fill" aria-label="Clear Fill Color">∅</button>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <!-- Borders Dropdown -->
+      <div class="relative inline-flex" id="bordersMenuContainer">
+        <button id="btnBordersMenu" type="button" class="toolbar-btn gap-1" title="Cell Borders" data-tooltip="Borders" aria-label="Cell Borders">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12"/>
+            <line x1="8" y1="2" x2="8" y2="14"/>
+            <line x1="2" y1="8" x2="14" y2="8"/>
+          </svg>
+          <span>Borders ▾</span>
+        </button>
+        <div id="bordersPopover" class="borders-popover hidden">
+          <button id="btnBorderAll" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12"/><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/>
+            </svg>
+            <span>All Borders</span>
+          </button>
+          <button id="btnBorderOuter" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12"/>
+            </svg>
+            <span>Outer Box Border</span>
+          </button>
+          <button id="btnBorderThick" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="11" height="11"/>
+            </svg>
+            <span>Thick Border</span>
+          </button>
+          <div class="border-t border-gray-200 my-1"></div>
+          <button id="btnBorderTop" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" stroke-opacity="0.28"/><line x1="2" y1="2" x2="14" y2="2" stroke-width="2.2"/>
+            </svg>
+            <span>Top Border</span>
+          </button>
+          <button id="btnBorderBottom" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" stroke-opacity="0.28"/><line x1="2" y1="14" x2="14" y2="14" stroke-width="2.2"/>
+            </svg>
+            <span>Bottom Border</span>
+          </button>
+          <button id="btnBorderLeft" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" stroke-opacity="0.28"/><line x1="2" y1="2" x2="2" y2="14" stroke-width="2.2"/>
+            </svg>
+            <span>Left Border</span>
+          </button>
+          <button id="btnBorderRight" type="button" class="border-option-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" stroke-opacity="0.28"/><line x1="14" y1="2" x2="14" y2="14" stroke-width="2.2"/>
+            </svg>
+            <span>Right Border</span>
+          </button>
+          <div class="border-t border-gray-200 my-1"></div>
+          <button id="btnBorderClear" type="button" class="border-option-btn text-red-600">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12"/>
+            </svg>
+            <span>Clear Borders</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnMergeCells" type="button" class="toolbar-btn gap-1" title="Merge or Unmerge Selected Cells" data-tooltip="Merge / Unmerge" aria-label="Merge Cells">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <rect x="1.5" y="3" width="13" height="10" rx="1"/>
+          <path d="M5 8H11M5 8L6.8 6.3M5 8L6.8 9.7M11 8L9.2 6.3M11 8L9.2 9.7"/>
+        </svg>
+        <span>Merge</span>
       </button>
-      <button id="btnExportCsv" type="button"
-        class="bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1 rounded font-medium transition">
-        Export CSV
+      <button id="btnWrapText" type="button" class="toolbar-btn gap-1" title="Wrap Text" data-tooltip="Wrap Text" aria-label="Wrap Text">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <line x1="2" y1="3.5" x2="14" y2="3.5"/>
+          <path d="M2 8H11.5C13 8 13.8 8.8 13.8 10C13.8 11.2 13 12 11.5 12H8.5M8.5 12L10 10.5M8.5 12L10 13.5"/>
+          <line x1="2" y1="12" x2="6" y2="12"/>
+        </svg>
+        <span>Wrap</span>
       </button>
-      <button id="btnClearSheet" type="button"
-        class="bg-white/15 hover:bg-red-500/80 text-white text-xs px-2.5 py-1 rounded font-medium transition">
-        Clear Sheet
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <!-- Horizontal Alignment -->
+      <button id="btnAlignLeft" type="button" class="toolbar-btn" title="Align Left" data-tooltip="Align Left" aria-label="Align Left">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="7.5" x2="10" y2="7.5"/><line x1="2" y1="11.5" x2="13" y2="11.5"/>
+        </svg>
+      </button>
+      <button id="btnAlignCenter" type="button" class="toolbar-btn" title="Align Center" data-tooltip="Align Center" aria-label="Align Center">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="4" y1="7.5" x2="12" y2="7.5"/><line x1="2.5" y1="11.5" x2="13.5" y2="11.5"/>
+        </svg>
+      </button>
+      <button id="btnAlignRight" type="button" class="toolbar-btn" title="Align Right" data-tooltip="Align Right" aria-label="Align Right">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="6" y1="7.5" x2="14" y2="7.5"/><line x1="3" y1="11.5" x2="14" y2="11.5"/>
+        </svg>
+      </button>
+
+      <!-- Vertical Alignment -->
+      <button id="btnVAlignTop" type="button" class="toolbar-btn" title="Align Top" data-tooltip="Align Top" aria-label="Align Top">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="2.5" x2="14" y2="2.5"/><path d="M8 5V13.5M8 5L5.5 7.5M8 5L10.5 7.5"/>
+        </svg>
+      </button>
+      <button id="btnVAlignMiddle" type="button" class="toolbar-btn" title="Align Vertical Middle" data-tooltip="Align Middle" aria-label="Align Middle">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="8" x2="14" y2="8"/><path d="M8 2V6M8 6L6 4M8 6L10 4M8 14V10M8 10L6 12M8 10L10 12"/>
+        </svg>
+      </button>
+      <button id="btnVAlignBottom" type="button" class="toolbar-btn" title="Align Bottom" data-tooltip="Align Bottom" aria-label="Align Bottom">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="2" y1="13.5" x2="14" y2="13.5"/><path d="M8 11V2.5M8 11L5.5 8.5M8 11L10.5 8.5"/>
+        </svg>
+      </button>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <select id="selectFormat" data-tooltip="Number Format" class="h-7 text-xs border border-gray-300 rounded px-1.5 bg-white text-gray-700 focus:outline-none" aria-label="Number Format">
+        <option value="general">General</option>
+        <option value="currency">Currency (Rs.)</option>
+        <option value="percent">Percent (%)</option>
+        <option value="number">Number (1,000)</option>
+        <option value="decimal">Decimal (0.00)</option>
+        <option value="date">Date</option>
+      </select>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <!-- Freeze Panes Menu -->
+      <div class="relative inline-flex" id="freezeMenuContainer">
+        <button id="btnFreezeMenu" type="button" class="toolbar-btn gap-1" title="Freeze Panes" data-tooltip="Freeze" aria-label="Freeze Panes">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12"/>
+            <line x1="2" y1="6" x2="14" y2="6" stroke="#107c41" stroke-width="1.8"/>
+            <line x1="6" y1="2" x2="6" y2="14" stroke="#107c41" stroke-width="1.8"/>
+          </svg>
+          <span id="freezeBtnLabel">Freeze ▾</span>
+        </button>
+        <div id="freezePopover" class="borders-popover hidden">
+          <button id="btnFreezeTopRow" type="button" class="border-option-btn">
+            <span>Freeze Top Row</span>
+          </button>
+          <button id="btnFreezeFirstCol" type="button" class="border-option-btn">
+            <span>Freeze First Column</span>
+          </button>
+          <button id="btnFreezeActiveCell" type="button" class="border-option-btn">
+            <span>Freeze at Active Cell</span>
+          </button>
+          <button id="btnUnfreeze" type="button" class="border-option-btn text-red-600">
+            <span>Unfreeze Panes</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnInsertRow" type="button" class="toolbar-btn" title="Insert Row Above" data-tooltip="Insert Row">+Row</button>
+      <button id="btnDeleteRow" type="button" class="toolbar-btn text-red-600" title="Delete Selected Row" data-tooltip="Delete Row">-Row</button>
+      <button id="btnInsertCol" type="button" class="toolbar-btn" title="Insert Column Left" data-tooltip="Insert Column">+Col</button>
+      <button id="btnDeleteCol" type="button" class="toolbar-btn text-red-600" title="Delete Selected Column" data-tooltip="Delete Column">-Col</button>
+      <div class="h-4 w-px bg-gray-300 mx-1"></div>
+
+      <button id="btnToggleQuickBar" type="button" class="toolbar-btn gap-1" title="Toggle Formula Quick-Bar" data-tooltip="Formula Quick-Bar" aria-pressed="false">
+        <span class="font-serif italic font-bold">fx</span>
+        <span id="quickBarToggleLabel">Quick: Off</span>
       </button>
     </div>
-  </header>
 
-  <!-- Formatting Ribbon -->
-  <div class="bg-[#f8f9fa] border-b border-gray-300 px-2 py-1 flex items-center flex-wrap gap-1 shrink-0">
-    <button id="btnUndo" class="toolbar-btn" title="Undo (Ctrl+Z)">↶</button>
-    <button id="btnRedo" class="toolbar-btn" title="Redo (Ctrl+Y)">↷</button>
-    <div class="h-4 w-px bg-gray-300 mx-1"></div>
-
-    <button id="btnBold" class="toolbar-btn font-bold" title="Bold (Ctrl+B)">B</button>
-    <button id="btnItalic" class="toolbar-btn italic" title="Italic (Ctrl+I)">I</button>
-    <button id="btnUnderline" class="toolbar-btn underline" title="Underline (Ctrl+U)">U</button>
-    <div class="h-4 w-px bg-gray-300 mx-1"></div>
-
-    <label class="toolbar-btn gap-1" title="Text Color">
-      <span class="font-semibold text-xs">A</span>
-      <input id="colorText" type="color" value="#111827" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer" />
-    </label>
-    <label class="toolbar-btn gap-1" title="Fill Color">
-      <span class="text-xs">🎨</span>
-      <input id="colorFill" type="color" value="#ffffff" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer" />
-    </label>
-    <div class="h-4 w-px bg-gray-300 mx-1"></div>
-
-    <button id="btnAlignLeft" class="toolbar-btn" title="Align Left">⫷</button>
-    <button id="btnAlignCenter" class="toolbar-btn" title="Align Center">≡</button>
-    <button id="btnAlignRight" class="toolbar-btn" title="Align Right">⫸</button>
-    <div class="h-4 w-px bg-gray-300 mx-1"></div>
-
-    <select id="selectFormat" class="h-7 text-xs border border-gray-300 rounded px-1.5 bg-white text-gray-700 focus:outline-none">
-      <option value="general">General</option>
-      <option value="currency">Currency (Rs.)</option>
-      <option value="percent">Percent (%)</option>
-      <option value="number">Number (1,000)</option>
-    </select>
-    <div class="h-4 w-px bg-gray-300 mx-1"></div>
-
-    <button id="btnSortAsc" class="toolbar-btn" title="Sort Column A-Z">A↓Z</button>
-    <button id="btnSortDesc" class="toolbar-btn" title="Sort Column Z-A">Z↓A</button>
-    <button id="btnInsertRow" class="toolbar-btn" title="Insert Row Above">+Row</button>
-    <button id="btnDeleteRow" class="toolbar-btn text-red-600" title="Delete Selected Row">-Row</button>
-  </div>
-
-  <!-- Formula Bar -->
-  <div class="bg-white border-b border-gray-300 px-2 py-1 flex items-center gap-2 shrink-0">
-    <div id="cellAddressBox"
-      class="w-16 text-center text-xs font-semibold text-gray-700 bg-gray-100 border border-gray-300 rounded py-1 shrink-0">
-      A1
+    <!-- Formula Bar -->
+    <div class="bg-white border-b border-gray-300 px-2 py-1 flex items-center gap-1.5 shrink-0">
+      <div id="cellAddressBox"
+        class="w-16 text-center text-xs font-semibold text-gray-700 bg-gray-100 border border-gray-300 rounded py-1 shrink-0">
+        A1
+      </div>
+      <button id="btnFormulaMenu" type="button" class="fx-menu-btn" title="Browse All Formulas (A–Z)" data-tooltip="All Formulas (fx)" aria-label="Browse All Formulas">fx</button>
+      <span id="formulaModeBadge" class="ref-mode-badge hidden">Tap cell</span>
+      <input id="formulaInput" type="text" placeholder="Enter value or formula (e.g. =SUM(B2:B6), =TODAY(), =NOW())"
+        class="flex-1 text-sm px-2 py-1 border border-gray-200 rounded focus:border-[#107c41] focus:outline-none font-mono" />
+      <button id="btnFormulaCancel" type="button" class="formula-action-btn cancel hidden" title="Cancel edit" aria-label="Cancel formula">✕</button>
+      <button id="btnFormulaApply" type="button" class="formula-action-btn confirm hidden" title="Apply value or formula" aria-label="Apply formula">✓</button>
     </div>
-    <span class="text-gray-400 font-serif italic font-bold text-sm px-1 shrink-0">fx</span>
-    <input id="formulaInput" type="text" placeholder="Enter value or formula (e.g. =SUM(B2:B6))"
-      class="flex-1 text-sm px-2 py-1 border border-gray-200 rounded focus:border-[#107c41] focus:outline-none font-mono" />
+
+    <!-- Collapsible & Customizable Formula Quick-Bar -->
+    <div id="formulaQuickBar" class="quick-bar hidden" aria-label="Formula Quick-Bar">
+      <div class="quick-add-group">
+        <input id="quickFormulaNewInput" type="text" class="quick-add-input" placeholder="=POWER()" aria-label="Custom formula expression" />
+        <button id="btnAddQuickFormula" type="button" class="quick-add-btn" title="Add custom formula to Quick-Bar">+ Add</button>
+      </div>
+      <div id="quickFormulaList" class="quick-list"></div>
+    </div>
+
+  </div><!-- /#topChromeWrapper -->
+
+  <!-- Slidable / Clickable Handle to Collapse or Expand Header & Toolbars -->
+  <div id="topChromeHandle" class="top-chrome-handle" role="button" tabindex="0" aria-expanded="true" aria-label="Slide or tap to collapse or expand toolbar">
+    <span class="top-chrome-pill"></span>
+    <span id="topChromeHandleLabel" class="top-chrome-label">▲ Hide Toolbar</span>
+    <span class="top-chrome-pill"></span>
   </div>
 
   <!-- Main Grid -->
@@ -256,13 +1059,15 @@
 
   <!-- Bottom Sheet Tabs & Status Bar -->
   <footer class="bg-[#f3f4f6] border-t border-gray-300 flex items-center justify-between shrink-0 h-8">
-    <div id="sheetTabsBar" class="flex items-center h-full overflow-x-auto">
-      <!-- Tabs rendered by JS -->
-    </div>
-    <div id="statusSummary" class="px-3 text-xs text-gray-600 flex items-center gap-3 shrink-0">
-      <span id="selectionStats">Ready</span>
+    <div id="sheetTabsBar" class="flex items-center h-full overflow-x-auto"></div>
+    <div id="statusSummary" class="px-3 text-xs text-gray-600 flex items-center gap-2 shrink-0">
+      <span id="offlineStatusBadge" class="status-ready-pill">Offline ready</span>
+      <span id="liveClockDisplay" class="live-clock-pill" aria-label="Current date and time">--:--</span>
     </div>
   </footer>
+
+  <!-- Press-and-Hold Tooltip Pill -->
+  <div id="longPressTooltip" class="long-press-tooltip hidden" role="tooltip"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-10 right-4 bg-gray-900 text-white text-xs px-3 py-2 rounded shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
@@ -273,9 +1078,62 @@
       <h3 class="font-semibold text-gray-900 text-sm mb-1">Clear Current Sheet?</h3>
       <p class="text-xs text-gray-600 mb-4">This will remove all cells and formatting in the active sheet. You can undo this with Ctrl+Z.</p>
       <div class="flex justify-end gap-2">
-        <button id="btnCancelClear" class="px-3 py-1.5 text-xs rounded border border-gray-300 text-gray-700 hover:bg-gray-100">Cancel</button>
-        <button id="btnConfirmClear" class="px-3 py-1.5 text-xs rounded bg-red-600 text-white hover:bg-red-700">Clear</button>
+        <button id="btnCancelClear" type="button" class="px-3 py-1.5 text-xs rounded border border-gray-300 text-gray-700 hover:bg-gray-100 cursor-pointer">Cancel</button>
+        <button id="btnConfirmClear" type="button" class="px-3 py-1.5 text-xs rounded bg-red-600 text-white hover:bg-red-700 cursor-pointer">Clear</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Complaint / WhatsApp Feature Request Modal -->
+  <div id="complaintModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl p-5 w-96 max-w-[90vw] space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-gray-900 text-base">Complaint &amp; Feature Requests</h3>
+        <button id="btnCloseComplaint" type="button" class="toolbar-btn text-gray-600 font-bold" aria-label="Close complaint dialog">✕</button>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 font-medium">
+        Please message <strong>ONLY on WhatsApp</strong> if you want a new feature added or if any feature was missed.
+      </div>
+
+      <div class="text-center space-y-3">
+        <div>
+          <div class="text-[11px] text-gray-600 font-medium">WhatsApp Number</div>
+          <div class="text-base font-bold text-emerald-700 font-mono">+92315028676</div>
+        </div>
+
+        <button id="btnOpenWhatsApp" type="button"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.98 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM16.54 13.86C16.29 13.74 15.09 13.15 14.87 13.07C14.64 12.99 14.48 12.94 14.31 13.19C14.15 13.44 13.68 13.99 13.53 14.16C13.39 14.32 13.24 14.34 13 14.22C12.75 14.1 11.96 13.84 11.02 13C10.29 12.35 9.8 11.55 9.65 11.3C9.51 11.05 9.64 10.92 9.76 10.79C9.87 10.68 10 10.5 10.13 10.36C10.25 10.21 10.29 10.11 10.38 9.94C10.46 9.78 10.42 9.63 10.36 9.5C10.29 9.38 9.8 8.17 9.6 7.67C9.4 7.19 9.19 7.25 9.04 7.25H8.57C8.4 7.25 8.13 7.31 7.9 7.56C7.68 7.81 7.03 8.41 7.03 9.62C7.03 10.82 7.9 11.99 8.03 12.16C8.15 12.32 9.79 14.85 12.3 15.93C12.9 16.19 13.36 16.34 13.73 16.46C14.33 16.65 14.87 16.62 15.3 16.56C15.78 16.49 16.78 15.96 16.99 15.37C17.19 14.79 17.19 14.3 17.13 14.19C17.07 14.09 16.79 13.99 16.54 13.86Z"/>
+          </svg>
+          <span>Chat on WhatsApp</span>
+        </button>
+
+        <div class="inline-flex flex-col items-center p-2 border border-gray-200 rounded-lg bg-white">
+          <canvas id="whatsappQrCanvas" width="165" height="165" class="cursor-pointer" aria-label="WhatsApp QR code for +92315028676"></canvas>
+          <span class="text-[11px] text-gray-600 mt-1">Scan QR code or tap to open WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive A-Z Categorized Formula Browser Modal -->
+  <div id="formulaCatalogModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 p-4">
+    <div class="fx-catalog-dialog">
+      <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="fx-menu-btn" style="cursor:default;">fx</span>
+          <h3 class="font-bold text-gray-900 text-sm">Formulas &amp; Functions (A–Z)</h3>
+        </div>
+        <button id="btnCloseFormulaCatalog" type="button" class="toolbar-btn text-gray-600 font-bold" aria-label="Close formulas browser">✕</button>
+      </div>
+      <div class="px-3.5 py-2 border-b border-gray-200 bg-white shrink-0">
+        <input id="formulaCatalogSearch" type="text" placeholder="Search formulas (e.g. SUM, TODAY, POWER, IF)..."
+          class="w-full text-xs px-2.5 py-1.5 border border-gray-300 rounded focus:border-[#107c41] focus:outline-none font-mono" />
+      </div>
+      <div id="formulaCatalogTabs" class="fx-cat-tabs"></div>
+      <div id="formulaCatalogList" class="fx-catalog-body"></div>
     </div>
   </div>
 
@@ -292,7 +1150,7 @@
     }
 
     function parseCellId(id) {
-      const m = /^([A-Z])(\d+)$/.exec(id.toUpperCase());
+      const m = /^\$?([A-Z])\$?(\d+)$/.exec(id.trim().toUpperCase());
       if (!m) return null;
       const c = m[1].charCodeAt(0) - 65;
       const r = parseInt(m[2], 10) - 1;
@@ -319,7 +1177,6 @@
       return ids;
     }
 
-    // Default initial workbook with sample data
     function createInitialWorkbook() {
       return {
         title: "Monthly Budget",
@@ -327,6 +1184,10 @@
         sheets: [
           {
             name: "Sheet1",
+            merges: [],
+            freeze: { rows: 0, cols: 0 },
+            colWidths: {},
+            rowHeights: {},
             cells: {
               "A1": { raw: "Item", style: { bold: true, fill: "#e6f4ea", color: "#065f46" } },
               "B1": { raw: "Category", style: { bold: true, fill: "#e6f4ea", color: "#065f46" } },
@@ -370,20 +1231,69 @@
           },
           {
             name: "Sheet2",
+            merges: [],
+            freeze: { rows: 0, cols: 0 },
+            colWidths: {},
+            rowHeights: {},
             cells: {}
           }
         ]
       };
     }
 
+    const DEFAULT_COL_WIDTH = 96;
+    const DEFAULT_ROW_HEIGHT = 28;
+    const ROW_HEADER_WIDTH = 44;
+    const COL_HEADER_HEIGHT = 28;
+
     let workbook = loadWorkbook();
     let activeCell = { r: 0, c: 0 };
     let selectionEnd = { r: 0, c: 0 };
     let isDragging = false;
     let isEditing = false;
+    let formulaBarDirty = false;
+    let formulaPickingArmed = false;
+    let targetRefSpan = null;
+    let lastInsertedRefSpan = null;
+    let isPickingRefRange = false;
+    let pickingRangeAnchor = null;
     let clipboardData = null;
     let undoStack = [];
     let redoStack = [];
+    let justResizedHeader = false;
+
+    const DEFAULT_QUICK_FORMULAS = ["=SUM()", "=IF()", "=POWER()", "=SQRT()", "=AVERAGE()", "=TODAY()", "=NOW()"];
+    let quickBarState = loadQuickBarState();
+
+    function loadQuickBarState() {
+      try {
+        const raw = localStorage.getItem("excelweb_quick_formulas_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            return { enabled: !!parsed.enabled, items: parsed.items.map(String) };
+          }
+        }
+      } catch (e) {}
+      return { enabled: false, items: [...DEFAULT_QUICK_FORMULAS] };
+    }
+
+    function saveQuickBarState() {
+      try {
+        localStorage.setItem("excelweb_quick_formulas_v1", JSON.stringify(quickBarState));
+      } catch (e) {}
+    }
+
+    function normalizeWorkbook(wb) {
+      wb.sheets.forEach(s => {
+        if (!s.cells || typeof s.cells !== "object") s.cells = {};
+        if (!Array.isArray(s.merges)) s.merges = [];
+        if (!s.freeze || typeof s.freeze !== "object") s.freeze = { rows: 0, cols: 0 };
+        if (!s.colWidths || typeof s.colWidths !== "object") s.colWidths = {};
+        if (!s.rowHeights || typeof s.rowHeights !== "object") s.rowHeights = {};
+      });
+      return wb;
+    }
 
     function loadWorkbook() {
       try {
@@ -391,7 +1301,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
-            return parsed;
+            return normalizeWorkbook(parsed);
           }
         }
       } catch (e) {}
@@ -405,11 +1315,23 @@
     }
 
     function currentSheet() {
-      return workbook.sheets[workbook.activeSheetIndex];
+      const s = workbook.sheets[workbook.activeSheetIndex];
+      if (!Array.isArray(s.merges)) s.merges = [];
+      if (!s.freeze || typeof s.freeze !== "object") s.freeze = { rows: 0, cols: 0 };
+      if (!s.colWidths || typeof s.colWidths !== "object") s.colWidths = {};
+      if (!s.rowHeights || typeof s.rowHeights !== "object") s.rowHeights = {};
+      return s;
     }
 
     function pushUndo() {
-      undoStack.push(JSON.stringify(currentSheet().cells));
+      const sh = currentSheet();
+      undoStack.push(JSON.stringify({
+        cells: sh.cells,
+        merges: sh.merges,
+        freeze: sh.freeze,
+        colWidths: sh.colWidths,
+        rowHeights: sh.rowHeights
+      }));
       if (undoStack.length > 40) undoStack.shift();
       redoStack = [];
     }
@@ -422,7 +1344,640 @@
       t._timer = setTimeout(() => t.classList.add("opacity-0"), 2200);
     }
 
-    // Formula Evaluation
+    const EXCEL_ERRORS = new Set(["#REF!", "#DIV/0!", "#NUM!", "#VALUE!", "#NAME?", "#ERROR!", "#N/A"]);
+
+    function makeFormulaError(code) {
+      return { __error: code };
+    }
+
+    function isFormulaErrorObj(v) {
+      return v !== null && typeof v === "object" && typeof v.__error === "string";
+    }
+
+    function isExcelErrorString(v) {
+      return typeof v === "string" && EXCEL_ERRORS.has(v);
+    }
+
+    function unwrapFormulaValue(v) {
+      if (isFormulaErrorObj(v)) return v.__error;
+      if (typeof v === "number") {
+        if (isNaN(v)) return "#NUM!";
+        if (!isFinite(v)) return "#DIV/0!";
+        return Math.round(v * 1e9) / 1e9;
+      }
+      return v;
+    }
+
+    function coerceToNumber(v) {
+      if (isFormulaErrorObj(v)) return v;
+      if (typeof v === "number") return v;
+      if (typeof v === "boolean") return v ? 1 : 0;
+      if (v === "" || v === null || v === undefined) return 0;
+      if (typeof v === "string") {
+        if (isExcelErrorString(v)) return makeFormulaError(v);
+        const trimmed = v.trim();
+        if (trimmed === "") return 0;
+        const n = Number(trimmed);
+        if (!isNaN(n)) return n;
+        return makeFormulaError("#VALUE!");
+      }
+      return makeFormulaError("#VALUE!");
+    }
+
+    function tokenizeFormula(expr) {
+      const tokens = [];
+      let i = 0;
+      const len = expr.length;
+
+      while (i < len) {
+        const ch = expr[i];
+        if (/\s/.test(ch)) {
+          i++;
+          continue;
+        }
+
+        if (ch === '"') {
+          i++;
+          let str = "";
+          let closed = false;
+          while (i < len) {
+            if (expr[i] === '"') {
+              if (i + 1 < len && expr[i + 1] === '"') {
+                str += '"';
+                i += 2;
+              } else {
+                closed = true;
+                i++;
+                break;
+              }
+            } else if (expr[i] === "\\" && i + 1 < len) {
+              str += expr[i + 1];
+              i += 2;
+            } else {
+              str += expr[i];
+              i++;
+            }
+          }
+          if (!closed) throw new Error("#ERROR!");
+          tokens.push({ type: "STRING", value: str });
+          continue;
+        }
+
+        const numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(expr.slice(i));
+        if (numMatch) {
+          tokens.push({ type: "NUMBER", value: parseFloat(numMatch[0]) });
+          i += numMatch[0].length;
+          continue;
+        }
+
+        const two = expr.slice(i, i + 2);
+        if (two === "<=" || two === ">=" || two === "<>" || two === "!=") {
+          tokens.push({ type: "OP", value: two });
+          i += 2;
+          continue;
+        }
+
+        if ("+-*/^=<>&%".includes(ch)) {
+          tokens.push({ type: "OP", value: ch });
+          i++;
+          continue;
+        }
+        if ("(),:".includes(ch)) {
+          tokens.push({ type: "PUNCT", value: ch });
+          i++;
+          continue;
+        }
+
+        const idMatch = /^\$?[A-Za-z_][A-Za-z0-9_$]*/.exec(expr.slice(i));
+        if (idMatch) {
+          const rawIdent = idMatch[0];
+          i += rawIdent.length;
+          let j = i;
+          while (j < len && /\s/.test(expr[j])) j++;
+          if (j < len && expr[j] === "(") {
+            tokens.push({ type: "FUNC", value: rawIdent.toUpperCase() });
+          } else {
+            const upper = rawIdent.toUpperCase();
+            if (upper === "TRUE") {
+              tokens.push({ type: "BOOL", value: true });
+            } else if (upper === "FALSE") {
+              tokens.push({ type: "BOOL", value: false });
+            } else if (parseCellId(upper)) {
+              tokens.push({ type: "CELL", value: upper.replace(/\$/g, "") });
+            } else {
+              tokens.push({ type: "IDENT", value: upper });
+            }
+          }
+          continue;
+        }
+
+        throw new Error("#ERROR!");
+      }
+
+      return tokens;
+    }
+
+    function collectNumericValues(args, sheet, visited) {
+      const nums = [];
+      for (const arg of args) {
+        if (arg && typeof arg === "object" && Array.isArray(arg.__range)) {
+          for (const cid of arg.__range) {
+            const v = evaluateCell(cid, sheet, new Set(visited));
+            if (isExcelErrorString(v)) return makeFormulaError(v);
+            if (typeof v === "number" && !isNaN(v)) {
+              nums.push(v);
+            }
+          }
+        } else {
+          if (isFormulaErrorObj(arg)) return arg;
+          if (typeof arg === "number" && !isNaN(arg)) {
+            nums.push(arg);
+          } else if (typeof arg === "boolean") {
+            nums.push(arg ? 1 : 0);
+          } else if (typeof arg === "string" && arg.trim() !== "") {
+            if (isExcelErrorString(arg)) return makeFormulaError(arg);
+            const n = Number(arg);
+            if (!isNaN(n)) nums.push(n);
+          }
+        }
+      }
+      return nums;
+    }
+
+    function collectNonEmptyValues(args, sheet, visited) {
+      const vals = [];
+      for (const arg of args) {
+        if (arg && typeof arg === "object" && Array.isArray(arg.__range)) {
+          for (const cid of arg.__range) {
+            const v = evaluateCell(cid, sheet, new Set(visited));
+            if (isExcelErrorString(v)) return makeFormulaError(v);
+            if (v !== "" && v !== null && v !== undefined) vals.push(v);
+          }
+        } else {
+          if (isFormulaErrorObj(arg)) return arg;
+          if (arg !== "" && arg !== null && arg !== undefined) vals.push(arg);
+        }
+      }
+      return vals;
+    }
+
+    function callExcelFunction(fn, args, sheet, visited) {
+      if (fn === "IFERROR") {
+        if (args.length < 1) return makeFormulaError("#ERROR!");
+        const primary = args[0];
+        if (isFormulaErrorObj(primary) || isExcelErrorString(primary)) {
+          return args.length >= 2 ? args[1] : "";
+        }
+        return primary;
+      }
+
+      if (fn === "IF") {
+        if (args.length < 2) return makeFormulaError("#ERROR!");
+        const cond = args[0];
+        if (isFormulaErrorObj(cond)) return cond;
+        if (isExcelErrorString(cond)) return makeFormulaError(cond);
+        const truthy = typeof cond === "string" ? cond.length > 0 && cond.toUpperCase() !== "FALSE" : Boolean(cond);
+        return truthy ? args[1] : (args.length >= 3 ? args[2] : false);
+      }
+
+      if (fn === "SUM" || fn === "AVERAGE" || fn === "AVG" || fn === "MIN" || fn === "MAX" || fn === "COUNT" || fn === "PRODUCT" || fn === "MEDIAN") {
+        const nums = collectNumericValues(args, sheet, visited);
+        if (isFormulaErrorObj(nums)) return nums;
+        if (fn === "SUM") return nums.reduce((a, b) => a + b, 0);
+        if (fn === "AVERAGE" || fn === "AVG") return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : makeFormulaError("#DIV/0!");
+        if (fn === "MIN") return nums.length ? Math.min(...nums) : 0;
+        if (fn === "MAX") return nums.length ? Math.max(...nums) : 0;
+        if (fn === "COUNT") return nums.length;
+        if (fn === "PRODUCT") return nums.length ? nums.reduce((a, b) => a * b, 1) : 0;
+        if (fn === "MEDIAN") {
+          if (!nums.length) return makeFormulaError("#NUM!");
+          const sorted = [...nums].sort((a, b) => a - b);
+          const mid = Math.floor(sorted.length / 2);
+          return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        }
+      }
+
+      if (fn === "COUNTA") {
+        const vals = collectNonEmptyValues(args, sheet, visited);
+        if (isFormulaErrorObj(vals)) return vals;
+        return vals.length;
+      }
+
+      if (fn === "CONCAT" || fn === "CONCATENATE") {
+        const parts = [];
+        for (const arg of args) {
+          if (arg && typeof arg === "object" && Array.isArray(arg.__range)) {
+            for (const cid of arg.__range) {
+              const v = evaluateCell(cid, sheet, new Set(visited));
+              if (isExcelErrorString(v)) return makeFormulaError(v);
+              parts.push(v === undefined || v === null ? "" : String(v));
+            }
+          } else {
+            if (isFormulaErrorObj(arg)) return arg;
+            parts.push(arg === undefined || arg === null ? "" : String(arg));
+          }
+        }
+        return parts.join("");
+      }
+
+      if (fn === "AND" || fn === "OR") {
+        const vals = collectNonEmptyValues(args, sheet, visited);
+        if (isFormulaErrorObj(vals)) return vals;
+        if (!vals.length) return makeFormulaError("#VALUE!");
+        const bools = vals.map(v => typeof v === "number" ? v !== 0 : (typeof v === "string" ? v.toUpperCase() === "TRUE" : Boolean(v)));
+        return fn === "AND" ? bools.every(Boolean) : bools.some(Boolean);
+      }
+
+      for (const arg of args) {
+        if (arg && typeof arg === "object" && Array.isArray(arg.__range)) {
+          return makeFormulaError("#VALUE!");
+        }
+        if (isFormulaErrorObj(arg)) return arg;
+        if (isExcelErrorString(arg)) return makeFormulaError(arg);
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatDateISO(dt) {
+        return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+      }
+
+      function formatDateTimeISO(dt) {
+        return `${formatDateISO(dt)} ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}:${pad2(dt.getSeconds())}`;
+      }
+
+      function parseDateOrTimeValue(val) {
+        if (typeof val !== "string") return null;
+        const s = val.trim();
+        const dtMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/.exec(s);
+        if (dtMatch) {
+          const dt = new Date(0);
+          dt.setFullYear(Number(dtMatch[1]), Number(dtMatch[2]) - 1, Number(dtMatch[3]));
+          dt.setHours(Number(dtMatch[4] || 0), Number(dtMatch[5] || 0), Number(dtMatch[6] || 0), 0);
+          return isNaN(dt.getTime()) ? null : dt;
+        }
+        const tmMatch = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/.exec(s);
+        if (tmMatch) {
+          const dt = new Date(2000, 0, 1, Number(tmMatch[1]), Number(tmMatch[2]), Number(tmMatch[3] || 0), 0);
+          return isNaN(dt.getTime()) ? null : dt;
+        }
+        const parsed = new Date(s);
+        return isNaN(parsed.getTime()) ? null : parsed;
+      }
+
+      if (fn === "TODAY") return formatDateISO(new Date());
+      if (fn === "NOW") return formatDateTimeISO(new Date());
+
+      if (fn === "DATE") {
+        if (args.length < 3) return makeFormulaError("#ERROR!");
+        const yr = coerceToNumber(args[0]);
+        const mo = coerceToNumber(args[1]);
+        const dy = coerceToNumber(args[2]);
+        if (isFormulaErrorObj(yr)) return yr;
+        if (isFormulaErrorObj(mo)) return mo;
+        if (isFormulaErrorObj(dy)) return dy;
+        const dt = new Date(0);
+        dt.setFullYear(Math.trunc(yr), Math.trunc(mo) - 1, Math.trunc(dy));
+        dt.setHours(0, 0, 0, 0);
+        return isNaN(dt.getTime()) ? makeFormulaError("#NUM!") : formatDateISO(dt);
+      }
+
+      if (fn === "TIME") {
+        if (args.length < 2) return makeFormulaError("#ERROR!");
+        const hr = coerceToNumber(args[0]);
+        const mn = coerceToNumber(args[1]);
+        const sc = args.length >= 3 ? coerceToNumber(args[2]) : 0;
+        if (isFormulaErrorObj(hr)) return hr;
+        if (isFormulaErrorObj(mn)) return mn;
+        if (isFormulaErrorObj(sc)) return sc;
+        const dt = new Date(2000, 0, 1, Math.trunc(hr), Math.trunc(mn), Math.trunc(sc), 0);
+        if (isNaN(dt.getTime())) return makeFormulaError("#NUM!");
+        return `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}:${pad2(dt.getSeconds())}`;
+      }
+
+      if (fn === "YEAR" || fn === "MONTH" || fn === "DAY" || fn === "HOUR" || fn === "MINUTE" || fn === "SECOND") {
+        if (args.length < 1) return makeFormulaError("#ERROR!");
+        const dt = parseDateOrTimeValue(String(args[0] ?? ""));
+        if (!dt) return makeFormulaError("#VALUE!");
+        if (fn === "YEAR") return dt.getFullYear();
+        if (fn === "MONTH") return dt.getMonth() + 1;
+        if (fn === "DAY") return dt.getDate();
+        if (fn === "HOUR") return dt.getHours();
+        if (fn === "MINUTE") return dt.getMinutes();
+        return dt.getSeconds();
+      }
+
+      if (fn === "PI") return Math.PI;
+      if (fn === "NOT") {
+        if (args.length !== 1) return makeFormulaError("#ERROR!");
+        return !args[0];
+      }
+
+      if (fn === "LEN") return args.length === 1 ? String(args[0] ?? "").length : makeFormulaError("#ERROR!");
+      if (fn === "UPPER") return args.length === 1 ? String(args[0] ?? "").toUpperCase() : makeFormulaError("#ERROR!");
+      if (fn === "LOWER") return args.length === 1 ? String(args[0] ?? "").toLowerCase() : makeFormulaError("#ERROR!");
+      if (fn === "TRIM") return args.length === 1 ? String(args[0] ?? "").trim() : makeFormulaError("#ERROR!");
+
+      const n0 = args.length >= 1 ? coerceToNumber(args[0]) : makeFormulaError("#ERROR!");
+      if (isFormulaErrorObj(n0)) return n0;
+
+      if (fn === "SQRT") return n0 < 0 ? makeFormulaError("#NUM!") : Math.sqrt(n0);
+      if (fn === "ABS") return Math.abs(n0);
+      if (fn === "SIGN") return Math.sign(n0);
+      if (fn === "FLOOR") return Math.floor(n0);
+      if (fn === "CEILING" || fn === "CEIL") return Math.ceil(n0);
+      if (fn === "INT") return Math.floor(n0);
+      if (fn === "TRUNC") return Math.trunc(n0);
+      if (fn === "EXP") return Math.exp(n0);
+      if (fn === "LN") return n0 <= 0 ? makeFormulaError("#NUM!") : Math.log(n0);
+      if (fn === "LOG10") return n0 <= 0 ? makeFormulaError("#NUM!") : Math.log10(n0);
+      if (fn === "SIN") return Math.sin(n0);
+      if (fn === "COS") return Math.cos(n0);
+      if (fn === "TAN") return Math.tan(n0);
+
+      if (fn === "LOG") {
+        if (n0 <= 0) return makeFormulaError("#NUM!");
+        if (args.length < 2) return Math.log10(n0);
+        const base = coerceToNumber(args[1]);
+        if (isFormulaErrorObj(base)) return base;
+        if (base <= 0 || base === 1) return makeFormulaError("#NUM!");
+        return Math.log(n0) / Math.log(base);
+      }
+
+      if (fn === "POWER" || fn === "POW") {
+        if (args.length < 2) return makeFormulaError("#ERROR!");
+        const exp = coerceToNumber(args[1]);
+        if (isFormulaErrorObj(exp)) return exp;
+        const res = Math.pow(n0, exp);
+        return isNaN(res) ? makeFormulaError("#NUM!") : res;
+      }
+
+      if (fn === "MOD") {
+        if (args.length < 2) return makeFormulaError("#ERROR!");
+        const divisor = coerceToNumber(args[1]);
+        if (isFormulaErrorObj(divisor)) return divisor;
+        if (divisor === 0) return makeFormulaError("#DIV/0!");
+        return ((n0 % divisor) + divisor) % divisor;
+      }
+
+      if (fn === "RATIO") {
+        if (args.length < 2) return makeFormulaError("#ERROR!");
+        const denom = coerceToNumber(args[1]);
+        if (isFormulaErrorObj(denom)) return denom;
+        if (denom === 0) return makeFormulaError("#DIV/0!");
+        return n0 / denom;
+      }
+
+      if (fn === "ROUND" || fn === "ROUNDUP" || fn === "ROUNDDOWN") {
+        const digits = args.length >= 2 ? coerceToNumber(args[1]) : 0;
+        if (isFormulaErrorObj(digits)) return digits;
+        const factor = Math.pow(10, Math.trunc(digits));
+        if (fn === "ROUND") return Math.round(n0 * factor) / factor;
+        if (fn === "ROUNDUP") return (n0 >= 0 ? Math.ceil(n0 * factor) : Math.floor(n0 * factor)) / factor;
+        return Math.trunc(n0 * factor) / factor;
+      }
+
+      return makeFormulaError("#NAME?");
+    }
+
+    function evaluateFormulaExpression(expr, sheet, visited) {
+      const tokens = tokenizeFormula(expr);
+      if (tokens.length === 0) return makeFormulaError("#ERROR!");
+      let pos = 0;
+
+      function peek(offset = 0) {
+        return tokens[pos + offset];
+      }
+
+      function consume() {
+        return tokens[pos++];
+      }
+
+      function parseComparison() {
+        let left = parseConcat();
+        while (peek() && peek().type === "OP" && ["=", "<>", "!=", "<", "<=", ">", ">="].includes(peek().value)) {
+          const op = consume().value;
+          const right = parseConcat();
+          if (isFormulaErrorObj(left)) {
+            // keep propagating
+          } else if (isFormulaErrorObj(right)) {
+            left = right;
+          } else {
+            const a = typeof left === "string" ? left.toLowerCase() : left;
+            const b = typeof right === "string" ? right.toLowerCase() : right;
+            if (op === "=") left = a === b;
+            else if (op === "<>" || op === "!=") left = a !== b;
+            else if (op === "<") left = a < b;
+            else if (op === "<=") left = a <= b;
+            else if (op === ">") left = a > b;
+            else if (op === ">=") left = a >= b;
+          }
+        }
+        return left;
+      }
+
+      function parseConcat() {
+        let left = parseAddSub();
+        while (peek() && peek().type === "OP" && peek().value === "&") {
+          consume();
+          const right = parseAddSub();
+          if (isFormulaErrorObj(left)) continue;
+          if (isFormulaErrorObj(right)) {
+            left = right;
+          } else {
+            left = String(left ?? "") + String(right ?? "");
+          }
+        }
+        return left;
+      }
+
+      function parseAddSub() {
+        let left = parseMulDiv();
+        while (peek() && peek().type === "OP" && (peek().value === "+" || peek().value === "-")) {
+          const op = consume().value;
+          const right = parseMulDiv();
+          if (isFormulaErrorObj(left)) continue;
+          if (isFormulaErrorObj(right)) {
+            left = right;
+            continue;
+          }
+          if (typeof left === "string" && /^\d{4}-\d{2}-\d{2}$/.test(left.trim())) {
+            const days = coerceToNumber(right);
+            if (!isFormulaErrorObj(days)) {
+              const p = left.trim().split("-").map(Number);
+              const dt = new Date(0);
+              dt.setFullYear(p[0], p[1] - 1, p[2] + (op === "+" ? Math.trunc(days) : -Math.trunc(days)));
+              left = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+              continue;
+            }
+          }
+          const a = coerceToNumber(left);
+          if (isFormulaErrorObj(a)) {
+            left = a;
+            continue;
+          }
+          const b = coerceToNumber(right);
+          if (isFormulaErrorObj(b)) {
+            left = b;
+            continue;
+          }
+          left = op === "+" ? a + b : a - b;
+        }
+        return left;
+      }
+
+      function parseMulDiv() {
+        let left = parsePower();
+        while (peek() && peek().type === "OP" && (peek().value === "*" || peek().value === "/")) {
+          const op = consume().value;
+          const right = parsePower();
+          if (isFormulaErrorObj(left)) continue;
+          if (isFormulaErrorObj(right)) {
+            left = right;
+            continue;
+          }
+          const a = coerceToNumber(left);
+          if (isFormulaErrorObj(a)) {
+            left = a;
+            continue;
+          }
+          const b = coerceToNumber(right);
+          if (isFormulaErrorObj(b)) {
+            left = b;
+            continue;
+          }
+          if (op === "/") {
+            left = b === 0 ? makeFormulaError("#DIV/0!") : a / b;
+          } else {
+            left = a * b;
+          }
+        }
+        return left;
+      }
+
+      function parsePower() {
+        const base = parseUnary();
+        if (peek() && peek().type === "OP" && peek().value === "^") {
+          consume();
+          const exp = parsePower();
+          if (isFormulaErrorObj(base)) return base;
+          if (isFormulaErrorObj(exp)) return exp;
+          const a = coerceToNumber(base);
+          if (isFormulaErrorObj(a)) return a;
+          const b = coerceToNumber(exp);
+          if (isFormulaErrorObj(b)) return b;
+          const res = Math.pow(a, b);
+          return isNaN(res) ? makeFormulaError("#NUM!") : res;
+        }
+        return base;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().type === "OP" && (peek().value === "+" || peek().value === "-")) {
+          const op = consume().value;
+          const val = parseUnary();
+          if (isFormulaErrorObj(val)) return val;
+          const n = coerceToNumber(val);
+          if (isFormulaErrorObj(n)) return n;
+          return op === "-" ? -n : n;
+        }
+        return parsePostfix();
+      }
+
+      function parsePostfix() {
+        let val = parsePrimary();
+        while (peek() && peek().type === "OP" && peek().value === "%") {
+          consume();
+          if (!isFormulaErrorObj(val)) {
+            const n = coerceToNumber(val);
+            val = isFormulaErrorObj(n) ? n : n / 100;
+          }
+        }
+        return val;
+      }
+
+      function parseFuncArg() {
+        const t0 = peek(0);
+        const t1 = peek(1);
+        const t2 = peek(2);
+        if (t0 && t0.type === "CELL" && t1 && t1.type === "PUNCT" && t1.value === ":" && t2 && t2.type === "CELL") {
+          consume();
+          consume();
+          consume();
+          return { __range: expandRange(t0.value + ":" + t2.value) };
+        }
+        return parseComparison();
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) throw new Error("#ERROR!");
+
+        if (tok.type === "NUMBER" || tok.type === "STRING" || tok.type === "BOOL") {
+          consume();
+          return tok.value;
+        }
+
+        if (tok.type === "CELL") {
+          consume();
+          if (peek() && peek().type === "PUNCT" && peek().value === ":") {
+            consume();
+            if (peek() && peek().type === "CELL") consume();
+            return makeFormulaError("#VALUE!");
+          }
+          const val = evaluateCell(tok.value, sheet, new Set(visited));
+          return isExcelErrorString(val) ? makeFormulaError(val) : val;
+        }
+
+        if (tok.type === "IDENT") {
+          consume();
+          if (/^\$?[A-Z]{1,3}\$?\d+$/i.test(tok.value)) {
+            return makeFormulaError("#REF!");
+          }
+          return makeFormulaError("#NAME?");
+        }
+
+        if (tok.type === "FUNC") {
+          const fn = consume().value;
+          const open = consume();
+          if (!open || open.type !== "PUNCT" || open.value !== "(") {
+            throw new Error("#ERROR!");
+          }
+          const args = [];
+          if (!peek() || !(peek().type === "PUNCT" && peek().value === ")")) {
+            args.push(parseFuncArg());
+            while (peek() && peek().type === "PUNCT" && peek().value === ",") {
+              consume();
+              args.push(parseFuncArg());
+            }
+          }
+          const close = consume();
+          if (!close || close.type !== "PUNCT" || close.value !== ")") {
+            throw new Error("#ERROR!");
+          }
+          return callExcelFunction(fn, args, sheet, visited);
+        }
+
+        if (tok.type === "PUNCT" && tok.value === "(") {
+          consume();
+          const val = parseComparison();
+          const close = consume();
+          if (!close || close.type !== "PUNCT" || close.value !== ")") {
+            throw new Error("#ERROR!");
+          }
+          return val;
+        }
+
+        throw new Error("#ERROR!");
+      }
+
+      const result = parseComparison();
+      if (pos < tokens.length) throw new Error("#ERROR!");
+      return result;
+    }
+
     function evaluateCell(id, sheet, visited = new Set()) {
       const cell = sheet.cells[id];
       if (!cell || cell.raw === undefined || cell.raw === "") return "";
@@ -435,53 +1990,12 @@
       if (visited.has(id)) return "#REF!";
       visited.add(id);
 
-      let expr = raw.slice(1).trim();
+      const expr = raw.slice(1).trim();
+      if (!expr) return "#ERROR!";
+
       try {
-        // Handle functions SUM, AVERAGE, MIN, MAX, COUNT
-        expr = expr.replace(/\b(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\s*\(([^)]+)\)/gi, (_, fn, argsStr) => {
-          const nums = [];
-          argsStr.split(',').forEach(part => {
-            const trimmed = part.trim();
-            if (trimmed.includes(':')) {
-              expandRange(trimmed).forEach(cid => {
-                const v = evaluateCell(cid, sheet, new Set(visited));
-                if (typeof v === 'number' && !isNaN(v)) nums.push(v);
-              });
-            } else if (/^[A-Z]\d+$/i.test(trimmed)) {
-              const v = evaluateCell(trimmed.toUpperCase(), sheet, new Set(visited));
-              if (typeof v === 'number' && !isNaN(v)) nums.push(v);
-            } else {
-              const n = Number(trimmed);
-              if (!isNaN(n)) nums.push(n);
-            }
-          });
-          const f = fn.toUpperCase();
-          if (f === "SUM") return nums.reduce((a, b) => a + b, 0);
-          if (f === "AVERAGE" || f === "AVG") return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
-          if (f === "MIN") return nums.length ? Math.min(...nums) : 0;
-          if (f === "MAX") return nums.length ? Math.max(...nums) : 0;
-          if (f === "COUNT") return nums.length;
-          return 0;
-        });
-
-        // Replace remaining cell references like A1, B2
-        expr = expr.replace(/\b([A-Z]\d+)\b/gi, (match) => {
-          const v = evaluateCell(match.toUpperCase(), sheet, new Set(visited));
-          if (v === "" || v === undefined) return 0;
-          if (typeof v === "string") return JSON.stringify(v);
-          return v;
-        });
-
-        // Allow only safe arithmetic/comparison characters
-        if (!/^[0-9+\-*/().<>=!&|?\s"'TrueFalse]+$/i.test(expr)) {
-          return "#ERROR!";
-        }
-        const result = Function('"use strict"; return (' + expr + ')')();
-        if (typeof result === "number") {
-          if (!isFinite(result)) return "#DIV/0!";
-          return Math.round(result * 1e9) / 1e9;
-        }
-        return result;
+        const rawResult = evaluateFormulaExpression(expr, sheet, visited);
+        return unwrapFormulaValue(rawResult);
       } catch (err) {
         return "#ERROR!";
       }
@@ -489,9 +2003,13 @@
 
     function formatDisplayValue(val, style) {
       if (val === "" || val === undefined || val === null) return "";
-      if (typeof val === "string") return val;
+      if (typeof val === "boolean") return val ? "TRUE" : "FALSE";
+      const fmt = style?.format || "general";
+      if (typeof val === "string") {
+        if (fmt === "date" && /^\d{4}-\d{2}-\d{2}/.test(val)) return val.slice(0, 10);
+        return val;
+      }
       if (typeof val === "number") {
-        const fmt = style?.format || "general";
         if (fmt === "currency") {
           return "Rs. " + val.toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
         }
@@ -501,15 +2019,286 @@
         if (fmt === "number") {
           return val.toLocaleString("en-US", { maximumFractionDigits: 2 });
         }
+        if (fmt === "decimal") {
+          return val.toFixed(2);
+        }
         return String(val);
       }
       return String(val);
     }
 
-    // Build Grid DOM
+    function getColWidth(sheet, c) {
+      const w = sheet?.colWidths?.[c];
+      return typeof w === "number" && w >= 44 ? w : DEFAULT_COL_WIDTH;
+    }
+
+    function getRowHeight(sheet, r) {
+      const h = sheet?.rowHeights?.[r];
+      return typeof h === "number" && h >= 22 ? h : DEFAULT_ROW_HEIGHT;
+    }
+
+    let cachedColSpecs = [];
+    let cachedColHeaders = [];
+    let cachedRowHeaders = [];
+    let cachedCellGrid = [];
+    let prevAppliedFreezeRows = -1;
+    let prevAppliedFreezeCols = -1;
+
+    function applySingleColWidth(sheet, c) {
+      const w = getColWidth(sheet, c);
+      const colEl = cachedColSpecs[c];
+      if (colEl) colEl.style.width = w + "px";
+      const th = cachedColHeaders[c];
+      if (th) {
+        th.style.width = w + "px";
+        th.style.minWidth = w + "px";
+      }
+    }
+
+    function applySingleRowHeight(sheet, r) {
+      const h = getRowHeight(sheet, r);
+      const rowTh = cachedRowHeaders[r];
+      if (rowTh) rowTh.style.height = h + "px";
+      const rowCells = cachedCellGrid[r];
+      if (!rowCells) return;
+      const customH = sheet.rowHeights?.[r] !== undefined;
+      for (let c = 0; c < NUM_COLS; c++) {
+        const td = rowCells[c];
+        if (!td) continue;
+        const isWrap = td.classList.contains("wrap-text");
+        if (td.rowSpan === 1 && !isWrap) {
+          td.style.height = customH ? (h + "px") : "";
+        } else if (isWrap) {
+          td.style.height = "auto";
+          td.style.minHeight = h + "px";
+        }
+      }
+    }
+
+    function startColumnResize(e, c) {
+      e.preventDefault();
+      e.stopPropagation();
+      const sheet = currentSheet();
+      const startX = e.touches ? e.touches[0].clientX : e.clientX;
+      const startWidth = getColWidth(sheet, c);
+      const handle = e.target;
+      handle.classList.add("resizing");
+      let moved = false;
+      let rafPending = false;
+
+      function onMove(ev) {
+        const curX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const nextW = Math.max(48, Math.min(420, Math.round(startWidth + (curX - startX))));
+        if (Math.abs(curX - startX) > 2) moved = true;
+        sheet.colWidths[c] = nextW;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            if ((sheet.freeze?.cols || 0) > 0) applyFreezeAndDimensions();
+            else applySingleColWidth(sheet, c);
+          });
+        }
+      }
+
+      function onEnd() {
+        handle.classList.remove("resizing");
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onEnd);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", onEnd);
+        if (moved) {
+          justResizedHeader = true;
+          setTimeout(() => { justResizedHeader = false; }, 120);
+          applyFreezeAndDimensions();
+          saveWorkbook();
+        }
+      }
+
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onEnd);
+      document.addEventListener("touchmove", onMove, { passive: false });
+      document.addEventListener("touchend", onEnd);
+    }
+
+    function startRowResize(e, r) {
+      e.preventDefault();
+      e.stopPropagation();
+      const sheet = currentSheet();
+      const startY = e.touches ? e.touches[0].clientY : e.clientY;
+      const startHeight = getRowHeight(sheet, r);
+      const handle = e.target;
+      handle.classList.add("resizing");
+      let moved = false;
+      let rafPending = false;
+
+      function onMove(ev) {
+        const curY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const nextH = Math.max(22, Math.min(300, Math.round(startHeight + (curY - startY))));
+        if (Math.abs(curY - startY) > 2) moved = true;
+        sheet.rowHeights[r] = nextH;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            if ((sheet.freeze?.rows || 0) > 0) applyFreezeAndDimensions();
+            else applySingleRowHeight(sheet, r);
+          });
+        }
+      }
+
+      function onEnd() {
+        handle.classList.remove("resizing");
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onEnd);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", onEnd);
+        if (moved) {
+          justResizedHeader = true;
+          setTimeout(() => { justResizedHeader = false; }, 120);
+          applyFreezeAndDimensions();
+          saveWorkbook();
+        }
+      }
+
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onEnd);
+      document.addEventListener("touchmove", onMove, { passive: false });
+      document.addEventListener("touchend", onEnd);
+    }
+
+    function applyFreezeAndDimensions() {
+      const sheet = currentSheet();
+      const freezeRows = Math.max(0, Math.min(NUM_ROWS - 1, sheet.freeze?.rows || 0));
+      const freezeCols = Math.max(0, Math.min(NUM_COLS - 1, sheet.freeze?.cols || 0));
+      const freezeChanged = freezeRows !== prevAppliedFreezeRows || freezeCols !== prevAppliedFreezeCols;
+      const hasAnyFreeze = freezeRows > 0 || freezeCols > 0;
+
+      const colLefts = [];
+      let accumLeft = ROW_HEADER_WIDTH;
+      for (let c = 0; c < NUM_COLS; c++) {
+        colLefts[c] = accumLeft;
+        const w = getColWidth(sheet, c);
+        accumLeft += w;
+        const colEl = cachedColSpecs[c];
+        if (colEl) colEl.style.width = w + "px";
+        const th = cachedColHeaders[c];
+        if (th) {
+          th.style.width = w + "px";
+          th.style.minWidth = w + "px";
+          if (hasAnyFreeze || freezeChanged) {
+            th.classList.toggle("frozen-col-boundary", freezeCols > 0 && c === freezeCols - 1);
+            if (c < freezeCols) {
+              th.style.left = colLefts[c] + "px";
+              th.style.zIndex = "35";
+            } else {
+              th.style.left = "";
+              th.style.zIndex = "";
+            }
+          }
+        }
+      }
+
+      const rowTops = [];
+      let accumTop = COL_HEADER_HEIGHT;
+      for (let r = 0; r < NUM_ROWS; r++) {
+        rowTops[r] = accumTop;
+        const h = getRowHeight(sheet, r);
+        accumTop += h;
+        const rowTh = cachedRowHeaders[r];
+        const customH = sheet.rowHeights?.[r] !== undefined;
+        if (rowTh) {
+          rowTh.style.height = customH ? (h + "px") : "";
+          if (hasAnyFreeze || freezeChanged) {
+            rowTh.classList.toggle("frozen-row-boundary", freezeRows > 0 && r === freezeRows - 1);
+            if (r < freezeRows) {
+              rowTh.style.top = rowTops[r] + "px";
+              rowTh.style.zIndex = "35";
+            } else {
+              rowTh.style.top = "";
+              rowTh.style.zIndex = "";
+            }
+          }
+        }
+        const rowCells = cachedCellGrid[r];
+        if (!rowCells) continue;
+        const needFreezeTouch = hasAnyFreeze || freezeChanged;
+        if (!needFreezeTouch && !customH) continue;
+        for (let c = 0; c < NUM_COLS; c++) {
+          const td = rowCells[c];
+          if (!td) continue;
+          const isWrap = td.classList.contains("wrap-text");
+          if (td.rowSpan === 1 && !isWrap) {
+            td.style.height = customH ? (h + "px") : "";
+          } else if (isWrap) {
+            td.style.height = "auto";
+            td.style.minHeight = h + "px";
+          }
+
+          if (needFreezeTouch) {
+            const fRow = r < freezeRows;
+            const fCol = c < freezeCols;
+            td.classList.toggle("frozen-cell", fRow || fCol);
+            td.classList.toggle("frozen-row-boundary", freezeRows > 0 && r === freezeRows - 1);
+            td.classList.toggle("frozen-col-boundary", freezeCols > 0 && c === freezeCols - 1);
+
+            if (fRow && fCol) {
+              td.style.top = rowTops[r] + "px";
+              td.style.left = colLefts[c] + "px";
+              td.style.zIndex = "18";
+            } else if (fRow) {
+              td.style.top = rowTops[r] + "px";
+              td.style.left = "";
+              td.style.zIndex = "16";
+            } else if (fCol) {
+              td.style.top = "";
+              td.style.left = colLefts[c] + "px";
+              td.style.zIndex = "15";
+            } else {
+              td.style.top = "";
+              td.style.left = "";
+              td.style.zIndex = "";
+            }
+          }
+        }
+      }
+
+      prevAppliedFreezeRows = freezeRows;
+      prevAppliedFreezeCols = freezeCols;
+
+      const freezeBtn = document.getElementById("btnFreezeMenu");
+      const freezeLabel = document.getElementById("freezeBtnLabel");
+      if (freezeBtn) freezeBtn.classList.toggle("active", hasAnyFreeze);
+      if (freezeLabel) {
+        if (freezeRows > 0 && freezeCols > 0) freezeLabel.textContent = `Freeze (${freezeRows}R,${freezeCols}C) ▾`;
+        else if (freezeRows > 0) freezeLabel.textContent = `Freeze (${freezeRows}R) ▾`;
+        else if (freezeCols > 0) freezeLabel.textContent = `Freeze (${freezeCols}C) ▾`;
+        else freezeLabel.textContent = "Freeze ▾";
+      }
+    }
+
     function buildTable() {
       const table = document.getElementById("sheetTable");
       table.innerHTML = "";
+      cachedColSpecs = [];
+      cachedColHeaders = [];
+      cachedRowHeaders = [];
+      cachedCellGrid = [];
+      prevAppliedFreezeRows = 0;
+      prevAppliedFreezeCols = 0;
+
+      const colgroup = document.createElement("colgroup");
+      const cornerCol = document.createElement("col");
+      cornerCol.style.width = ROW_HEADER_WIDTH + "px";
+      colgroup.appendChild(cornerCol);
+      for (let c = 0; c < NUM_COLS; c++) {
+        const col = document.createElement("col");
+        col.id = "col_spec_" + c;
+        col.style.width = DEFAULT_COL_WIDTH + "px";
+        colgroup.appendChild(col);
+        cachedColSpecs[c] = col;
+      }
+      table.appendChild(colgroup);
 
       const thead = document.createElement("thead");
       const headRow = document.createElement("tr");
@@ -522,10 +2311,20 @@
         th.className = "col-header";
         th.dataset.col = c;
         th.textContent = colIndexToLetter(c);
+
+        const colHandle = document.createElement("div");
+        colHandle.className = "col-resize-handle";
+        colHandle.title = "Drag to resize column width";
+        colHandle.addEventListener("mousedown", (e) => startColumnResize(e, c));
+        colHandle.addEventListener("touchstart", (e) => startColumnResize(e, c), { passive: false });
+        th.appendChild(colHandle);
+
         th.addEventListener("click", () => {
+          if (justResizedHeader) return;
           selectRange({ r: 0, c }, { r: NUM_ROWS - 1, c });
         });
         headRow.appendChild(th);
+        cachedColHeaders[c] = th;
       }
       thead.appendChild(headRow);
       table.appendChild(thead);
@@ -537,10 +2336,21 @@
         rowTh.className = "row-header";
         rowTh.dataset.row = r;
         rowTh.textContent = r + 1;
+
+        const rowHandle = document.createElement("div");
+        rowHandle.className = "row-resize-handle";
+        rowHandle.title = "Drag to resize row height";
+        rowHandle.addEventListener("mousedown", (e) => startRowResize(e, r));
+        rowHandle.addEventListener("touchstart", (e) => startRowResize(e, r), { passive: false });
+        rowTh.appendChild(rowHandle);
+
         rowTh.addEventListener("click", () => {
+          if (justResizedHeader) return;
           selectRange({ r, c: 0 }, { r, c: NUM_COLS - 1 });
         });
         tr.appendChild(rowTh);
+        cachedRowHeaders[r] = rowTh;
+        const rowCells = [];
 
         for (let c = 0; c < NUM_COLS; c++) {
           const td = document.createElement("td");
@@ -548,20 +2358,49 @@
           td.dataset.r = r;
           td.dataset.c = c;
           td.id = "td_" + cellId(r, c);
+          rowCells[c] = td;
 
           td.addEventListener("mousedown", (e) => {
+            closeBordersPopover();
+            closeFreezePopover();
+            if (isFormulaPickingActive()) {
+              e.preventDefault();
+              handleGridCellPickedForFormula(r, c);
+              return;
+            }
             if (isEditing) commitEdit();
+            else if (formulaBarDirty) commitFormulaBarEdit();
+
+            const merge = findMergeContaining(currentSheet(), r, c);
+            const targetR = merge ? merge.r1 : r;
+            const targetC = merge ? merge.c1 : c;
+            const endR = merge ? merge.r2 : r;
+            const endC = merge ? merge.c2 : c;
+
+            const wasSingleSelected =
+              activeCell.r === targetR &&
+              activeCell.c === targetC &&
+              selectionEnd.r === endR &&
+              selectionEnd.c === endC;
+
             if (e.shiftKey) {
-              selectionEnd = { r, c };
+              selectionEnd = { r: endR, c: endC };
             } else {
-              activeCell = { r, c };
-              selectionEnd = { r, c };
+              activeCell = { r: targetR, c: targetC };
+              selectionEnd = { r: endR, c: endC };
               isDragging = true;
             }
             renderSelectionAndToolbar();
+            if (wasSingleSelected && !e.shiftKey) {
+              startCellEdit(targetR, targetC);
+            }
           });
 
           td.addEventListener("mouseenter", () => {
+            if (isPickingRefRange && pickingRangeAnchor) {
+              updatePickedRangeInFormula(pickingRangeAnchor.r, pickingRangeAnchor.c, r, c);
+              return;
+            }
             if (isDragging) {
               selectionEnd = { r, c };
               renderSelectionAndToolbar();
@@ -569,11 +2408,14 @@
           });
 
           td.addEventListener("dblclick", () => {
-            startCellEdit(r, c);
+            if (isFormulaPickingActive()) return;
+            const merge = findMergeContaining(currentSheet(), r, c);
+            startCellEdit(merge ? merge.r1 : r, merge ? merge.c1 : c);
           });
 
           tr.appendChild(td);
         }
+        cachedCellGrid[r] = rowCells;
         tbody.appendChild(tr);
       }
       table.appendChild(tbody);
@@ -581,7 +2423,22 @@
 
     document.addEventListener("mouseup", () => {
       isDragging = false;
+      isPickingRefRange = false;
+      pickingRangeAnchor = null;
     });
+
+    function findMergeContaining(sheet, r, c) {
+      if (!sheet || !Array.isArray(sheet.merges)) return null;
+      for (const m of sheet.merges) {
+        if (r >= m.r1 && r <= m.r2 && c >= m.c1 && c <= m.c2) return m;
+      }
+      return null;
+    }
+
+    function findOverlappingMerges(sheet, r1, r2, c1, c2) {
+      if (!sheet || !Array.isArray(sheet.merges)) return [];
+      return sheet.merges.filter(m => !(m.r2 < r1 || m.r1 > r2 || m.c2 < c1 || m.c1 > c2));
+    }
 
     function renderCells() {
       const sheet = currentSheet();
@@ -589,6 +2446,11 @@
         for (let c = 0; c < NUM_COLS; c++) {
           const id = cellId(r, c);
           const td = document.getElementById("td_" + id);
+          td.rowSpan = 1;
+          td.colSpan = 1;
+          td.style.display = "";
+          td.classList.remove("wrap-text", "merged-cell");
+
           const cell = sheet.cells[id];
           if (!cell) {
             td.textContent = "";
@@ -598,6 +2460,11 @@
             td.style.color = "";
             td.style.backgroundColor = "";
             td.style.textAlign = "";
+            td.style.verticalAlign = "middle";
+            td.style.borderTop = "";
+            td.style.borderRight = "";
+            td.style.borderBottom = "";
+            td.style.borderLeft = "";
             continue;
           }
           const val = evaluateCell(id, sheet);
@@ -608,6 +2475,12 @@
           td.style.textDecoration = st.underline ? "underline" : "";
           td.style.color = st.color || "";
           td.style.backgroundColor = st.fill || "";
+          td.style.verticalAlign = st.vAlign || "middle";
+          td.style.borderTop = st.borderTop || "";
+          td.style.borderRight = st.borderRight || "";
+          td.style.borderBottom = st.borderBottom || "";
+          td.style.borderLeft = st.borderLeft || "";
+          if (st.wrap) td.classList.add("wrap-text");
           if (st.align) {
             td.style.textAlign = st.align;
           } else {
@@ -615,6 +2488,25 @@
           }
         }
       }
+
+      if (Array.isArray(sheet.merges)) {
+        for (const m of sheet.merges) {
+          const anchorTd = document.getElementById("td_" + cellId(m.r1, m.c1));
+          if (!anchorTd) continue;
+          anchorTd.rowSpan = m.r2 - m.r1 + 1;
+          anchorTd.colSpan = m.c2 - m.c1 + 1;
+          anchorTd.classList.add("merged-cell");
+          for (let r = m.r1; r <= m.r2; r++) {
+            for (let c = m.c1; c <= m.c2; c++) {
+              if (r === m.r1 && c === m.c1) continue;
+              const hiddenTd = document.getElementById("td_" + cellId(r, c));
+              if (hiddenTd) hiddenTd.style.display = "none";
+            }
+          }
+        }
+      }
+
+      applyFreezeAndDimensions();
       renderSelectionAndToolbar();
     }
 
@@ -628,6 +2520,7 @@
     }
 
     function selectRange(start, end) {
+      if (formulaBarDirty) commitFormulaBarEdit();
       activeCell = start;
       selectionEnd = end;
       renderSelectionAndToolbar();
@@ -641,7 +2534,6 @@
       document.querySelectorAll(".row-header.active-row").forEach(el => el.classList.remove("active-row"));
 
       const { r1, r2, c1, c2 } = getSelectionBounds();
-      let sum = 0, count = 0, numCount = 0;
       const sheet = currentSheet();
 
       for (let r = r1; r <= r2; r++) {
@@ -652,41 +2544,52 @@
           if (ch) ch.classList.add("active-col");
           const id = cellId(r, c);
           const td = document.getElementById("td_" + id);
-          if (td) {
+          if (td && td.style.display !== "none") {
             if (r === activeCell.r && c === activeCell.c) {
               td.classList.add("active-cell");
             } else {
               td.classList.add("in-range");
             }
           }
-          const v = evaluateCell(id, sheet);
-          if (v !== "") count++;
-          if (typeof v === "number" && !isNaN(v)) {
-            sum += v;
-            numCount++;
-          }
         }
       }
 
       const activeId = cellId(activeCell.r, activeCell.c);
-      document.getElementById("cellAddressBox").textContent = activeId;
+      document.getElementById("cellAddressBox").textContent =
+        (r1 !== r2 || c1 !== c2) ? `${cellId(r1, c1)}:${cellId(r2, c2)}` : activeId;
       const cell = sheet.cells[activeId];
-      document.getElementById("formulaInput").value = cell?.raw ?? "";
+      if (!formulaBarDirty && document.activeElement !== formulaInput) {
+        formulaInput.value = cell?.raw ?? "";
+      }
 
-      // Update toolbar active states
       const st = cell?.style || {};
       document.getElementById("btnBold").classList.toggle("active", !!st.bold);
       document.getElementById("btnItalic").classList.toggle("active", !!st.italic);
       document.getElementById("btnUnderline").classList.toggle("active", !!st.underline);
-      document.getElementById("selectFormat").value = st.format || "general";
+      document.getElementById("btnWrapText").classList.toggle("active", !!st.wrap);
 
-      const statsEl = document.getElementById("selectionStats");
-      if (numCount > 1) {
-        const avg = (sum / numCount).toFixed(2);
-        statsEl.textContent = `Count: ${count} | Sum: ${sum.toLocaleString()} | Avg: ${avg}`;
-      } else {
-        statsEl.textContent = `Cell ${activeId}`;
-      }
+      const isMergedSel = findOverlappingMerges(sheet, r1, r2, c1, c2).length > 0;
+      document.getElementById("btnMergeCells").classList.toggle("active", isMergedSel);
+
+      const effectiveAlign = st.align || "";
+      document.getElementById("btnAlignLeft").classList.toggle("active", effectiveAlign === "left");
+      document.getElementById("btnAlignCenter").classList.toggle("active", effectiveAlign === "center");
+      document.getElementById("btnAlignRight").classList.toggle("active", effectiveAlign === "right");
+
+      const effectiveVAlign = st.vAlign || "middle";
+      document.getElementById("btnVAlignTop").classList.toggle("active", effectiveVAlign === "top");
+      document.getElementById("btnVAlignMiddle").classList.toggle("active", effectiveVAlign === "middle");
+      document.getElementById("btnVAlignBottom").classList.toggle("active", effectiveVAlign === "bottom");
+
+      const textColor = st.color || "#111827";
+      const fillColor = st.fill || "#ffffff";
+      document.getElementById("colorText").value = /^#[0-9a-f]{6}$/i.test(textColor) ? textColor : "#111827";
+      document.getElementById("swatchText").style.background = textColor;
+      document.getElementById("colorFill").value = /^#[0-9a-f]{6}$/i.test(fillColor) ? fillColor : "#ffffff";
+      document.getElementById("swatchFill").style.background = fillColor;
+
+      document.getElementById("selectFormat").value = st.format || "general";
+      updateFormulaActionVisibility();
     }
 
     function startCellEdit(r, c, initialChar = null) {
@@ -696,16 +2599,21 @@
       const sheet = currentSheet();
 
       isEditing = true;
+      formulaBarDirty = false;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
       editor.style.display = "block";
       editor.style.left = td.offsetLeft + "px";
       editor.style.top = td.offsetTop + "px";
       editor.style.width = td.offsetWidth + "px";
       editor.style.height = td.offsetHeight + "px";
       editor.value = initialChar !== null ? initialChar : (sheet.cells[id]?.raw ?? "");
+      formulaInput.value = editor.value;
       editor.focus();
       if (initialChar === null) {
         editor.select();
       }
+      updateFormulaReferenceUI(editor);
     }
 
     function commitEdit() {
@@ -714,6 +2622,10 @@
       const val = editor.value;
       editor.style.display = "none";
       isEditing = false;
+      formulaPickingArmed = false;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      clearFormulaHighlights();
 
       const id = cellId(activeCell.r, activeCell.c);
       setCellRaw(id, val);
@@ -723,12 +2635,21 @@
       const editor = document.getElementById("cellEditor");
       editor.style.display = "none";
       isEditing = false;
+      formulaPickingArmed = false;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      clearFormulaHighlights();
+      renderSelectionAndToolbar();
     }
 
     function setCellRaw(id, rawVal) {
       const sheet = currentSheet();
       const existing = sheet.cells[id]?.raw ?? "";
-      if (existing === rawVal) return;
+      if (existing === rawVal) {
+        formulaBarDirty = false;
+        renderSelectionAndToolbar();
+        return;
+      }
 
       pushUndo();
       if (rawVal === "" && (!sheet.cells[id] || !sheet.cells[id].style)) {
@@ -737,6 +2658,7 @@
         if (!sheet.cells[id]) sheet.cells[id] = {};
         sheet.cells[id].raw = rawVal;
       }
+      formulaBarDirty = false;
       saveWorkbook();
       renderCells();
     }
@@ -750,7 +2672,13 @@
           const id = cellId(r, c);
           if (!sheet.cells[id]) sheet.cells[id] = { raw: "" };
           if (!sheet.cells[id].style) sheet.cells[id].style = {};
-          Object.assign(sheet.cells[id].style, stylePatch);
+          for (const k in stylePatch) {
+            if (stylePatch[k] === undefined || stylePatch[k] === null || stylePatch[k] === "") {
+              delete sheet.cells[id].style[k];
+            } else {
+              sheet.cells[id].style[k] = stylePatch[k];
+            }
+          }
         }
       }
       saveWorkbook();
@@ -763,19 +2691,274 @@
       applyStyleToSelection({ [prop]: !currentVal });
     }
 
-    // Formula bar events
     const formulaInput = document.getElementById("formulaInput");
+    const cellEditor = document.getElementById("cellEditor");
+    const formulaModeBadge = document.getElementById("formulaModeBadge");
+    const btnFormulaApply = document.getElementById("btnFormulaApply");
+    const btnFormulaCancel = document.getElementById("btnFormulaCancel");
+
+    function findCellRefsInFormula(text) {
+      const refs = [];
+      if (!text || !text.trimStart().startsWith("=")) return refs;
+      let inStr = false;
+      let i = 0;
+      while (i < text.length) {
+        const ch = text[i];
+        if (ch === '"') {
+          if (inStr && text[i + 1] === '"') {
+            i += 2;
+            continue;
+          }
+          inStr = !inStr;
+          i++;
+          continue;
+        }
+        if (inStr) {
+          i++;
+          continue;
+        }
+        const m = /^\$?[A-Za-z]\$?\d+/.exec(text.slice(i));
+        if (m) {
+          const token = m[0];
+          const prevChar = i > 0 ? text[i - 1] : "";
+          const nextChar = i + token.length < text.length ? text[i + token.length] : "";
+          const prevOk = !/[A-Za-z0-9_]/.test(prevChar);
+          const nextOk = !/[A-Za-z0-9_(]/.test(nextChar);
+          if (prevOk && nextOk && parseCellId(token)) {
+            refs.push({ start: i, end: i + token.length, text: token });
+            i += token.length;
+            continue;
+          }
+        }
+        i++;
+      }
+      return refs;
+    }
+
+    function findRefAtCaret(text, pos) {
+      const refs = findCellRefsInFormula(text);
+      for (const ref of refs) {
+        if (pos >= ref.start && pos <= ref.end) return ref;
+      }
+      return null;
+    }
+
+    function canInsertRefAtCaret(text, pos) {
+      if (!text || !text.trimStart().startsWith("=")) return false;
+      const before = text.slice(0, pos).replace(/\s+$/, "");
+      if (!before) return false;
+      const lastChar = before[before.length - 1];
+      return "=,(;:+*-/^&<>!".includes(lastChar);
+    }
+
+    function clearFormulaHighlights() {
+      document.querySelectorAll("td.cell.formula-ref-highlight").forEach(el => {
+        el.classList.remove("formula-ref-highlight");
+      });
+      formulaModeBadge.classList.add("hidden");
+    }
+
+    function updateFormulaActionVisibility() {
+      const showActions = formulaBarDirty || document.activeElement === formulaInput;
+      btnFormulaApply.classList.toggle("hidden", !showActions);
+      btnFormulaCancel.classList.toggle("hidden", !showActions);
+    }
+
+    function updateFormulaReferenceUI(field) {
+      document.querySelectorAll("td.cell.formula-ref-highlight").forEach(el => {
+        el.classList.remove("formula-ref-highlight");
+      });
+      updateFormulaActionVisibility();
+
+      if (!field || !field.value.trimStart().startsWith("=")) {
+        formulaModeBadge.classList.add("hidden");
+        return;
+      }
+
+      const refs = findCellRefsInFormula(field.value);
+      for (const ref of refs) {
+        const parsed = parseCellId(ref.text);
+        if (parsed) {
+          const td = document.getElementById("td_" + cellId(parsed.r, parsed.c));
+          if (td) td.classList.add("formula-ref-highlight");
+        }
+      }
+
+      if (targetRefSpan) {
+        formulaModeBadge.textContent = `Replacing ${targetRefSpan.text} → tap cell`;
+        formulaModeBadge.classList.remove("hidden");
+      } else if (canInsertRefAtCaret(field.value, field.selectionStart ?? field.value.length)) {
+        formulaModeBadge.textContent = "Tap cell to insert ref";
+        formulaModeBadge.classList.remove("hidden");
+      } else {
+        formulaModeBadge.classList.add("hidden");
+      }
+    }
+
+    function getActiveFormulaField() {
+      if (isEditing) return cellEditor;
+      if (document.activeElement === formulaInput || formulaPickingArmed || formulaBarDirty) {
+        return formulaInput;
+      }
+      return null;
+    }
+
+    function isFormulaPickingActive() {
+      const field = getActiveFormulaField();
+      if (!field) return false;
+      if (!field.value.trimStart().startsWith("=")) return false;
+      if (targetRefSpan !== null) return true;
+      const pos = field.selectionStart ?? field.value.length;
+      return canInsertRefAtCaret(field.value, pos);
+    }
+
+    function handleFormulaFieldTap(field) {
+      if (!field.value.trimStart().startsWith("=")) {
+        targetRefSpan = null;
+        clearFormulaHighlights();
+        return;
+      }
+      formulaPickingArmed = true;
+      if (field.selectionStart === field.selectionEnd) {
+        const hit = findRefAtCaret(field.value, field.selectionStart);
+        if (hit) {
+          targetRefSpan = { start: hit.start, end: hit.end, text: hit.text };
+          field.setSelectionRange(hit.start, hit.end);
+          updateFormulaReferenceUI(field);
+          return;
+        }
+      }
+      targetRefSpan = null;
+      updateFormulaReferenceUI(field);
+    }
+
+    function handleGridCellPickedForFormula(r, c) {
+      const field = getActiveFormulaField();
+      if (!field) return;
+      const refStr = cellId(r, c);
+      const val = field.value;
+
+      let insertStart, insertEnd;
+      if (targetRefSpan) {
+        insertStart = targetRefSpan.start;
+        insertEnd = targetRefSpan.end;
+        targetRefSpan = null;
+      } else {
+        insertStart = field.selectionStart ?? val.length;
+        insertEnd = field.selectionEnd ?? val.length;
+      }
+
+      const nextVal = val.slice(0, insertStart) + refStr + val.slice(insertEnd);
+      field.value = nextVal;
+      const newCaret = insertStart + refStr.length;
+      field.focus();
+      field.setSelectionRange(newCaret, newCaret);
+
+      lastInsertedRefSpan = { start: insertStart, end: newCaret };
+      isPickingRefRange = true;
+      pickingRangeAnchor = { r, c };
+      formulaPickingArmed = true;
+      if (field === formulaInput) formulaBarDirty = true;
+      else formulaInput.value = nextVal;
+
+      updateFormulaReferenceUI(field);
+    }
+
+    function updatePickedRangeInFormula(rA, cA, rB, cB) {
+      const field = getActiveFormulaField();
+      if (!field || !lastInsertedRefSpan) return;
+      const r1 = Math.min(rA, rB), r2 = Math.max(rA, rB);
+      const c1 = Math.min(cA, cB), c2 = Math.max(cA, cB);
+      const refStr = (r1 === r2 && c1 === c2)
+        ? cellId(r1, c1)
+        : cellId(r1, c1) + ":" + cellId(r2, c2);
+
+      const val = field.value;
+      const nextVal = val.slice(0, lastInsertedRefSpan.start) + refStr + val.slice(lastInsertedRefSpan.end);
+      field.value = nextVal;
+      lastInsertedRefSpan.end = lastInsertedRefSpan.start + refStr.length;
+      field.focus();
+      field.setSelectionRange(lastInsertedRefSpan.end, lastInsertedRefSpan.end);
+      if (field === formulaInput) formulaBarDirty = true;
+      else formulaInput.value = nextVal;
+      updateFormulaReferenceUI(field);
+    }
+
+    function commitFormulaBarEdit() {
+      const id = cellId(activeCell.r, activeCell.c);
+      const val = formulaInput.value;
+      formulaBarDirty = false;
+      formulaPickingArmed = false;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      clearFormulaHighlights();
+      setCellRaw(id, val);
+    }
+
+    function cancelFormulaBarEdit() {
+      const id = cellId(activeCell.r, activeCell.c);
+      formulaBarDirty = false;
+      formulaPickingArmed = false;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      formulaInput.value = currentSheet().cells[id]?.raw ?? "";
+      formulaInput.blur();
+      clearFormulaHighlights();
+      updateFormulaActionVisibility();
+    }
+
+    formulaInput.addEventListener("focus", () => {
+      formulaPickingArmed = true;
+      updateFormulaReferenceUI(formulaInput);
+    });
+    formulaInput.addEventListener("click", () => handleFormulaFieldTap(formulaInput));
+    formulaInput.addEventListener("input", () => {
+      formulaBarDirty = true;
+      formulaPickingArmed = true;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      updateFormulaReferenceUI(formulaInput);
+    });
+    formulaInput.addEventListener("blur", () => {
+      setTimeout(() => {
+        if (document.activeElement !== formulaInput && !isPickingRefRange) {
+          formulaPickingArmed = false;
+          if (!isEditing) clearFormulaHighlights();
+          updateFormulaActionVisibility();
+        }
+      }, 120);
+    });
     formulaInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        const id = cellId(activeCell.r, activeCell.c);
-        setCellRaw(id, formulaInput.value);
+        commitFormulaBarEdit();
+        formulaInput.blur();
         moveSelection(1, 0);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        cancelFormulaBarEdit();
       }
     });
 
-    // Cell editor events
-    const cellEditor = document.getElementById("cellEditor");
+    btnFormulaApply.addEventListener("mousedown", (e) => e.preventDefault());
+    btnFormulaApply.addEventListener("click", () => {
+      if (isEditing) commitEdit();
+      else commitFormulaBarEdit();
+      formulaInput.blur();
+    });
+    btnFormulaCancel.addEventListener("mousedown", (e) => e.preventDefault());
+    btnFormulaCancel.addEventListener("click", () => {
+      if (isEditing) cancelEdit();
+      else cancelFormulaBarEdit();
+    });
+
+    cellEditor.addEventListener("click", () => handleFormulaFieldTap(cellEditor));
+    cellEditor.addEventListener("input", () => {
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      formulaInput.value = cellEditor.value;
+      updateFormulaReferenceUI(cellEditor);
+    });
     cellEditor.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -804,8 +2987,25 @@
       td?.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
 
-    // Global Keyboard Navigation
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeBordersPopover();
+        closeFreezePopover();
+        if (!formulaCatalogModal.classList.contains("hidden")) {
+          closeFormulaCatalog();
+          return;
+        }
+        if (!complaintModal.classList.contains("hidden")) {
+          closeComplaintModal();
+          return;
+        }
+        if (!modal.classList.contains("hidden")) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          return;
+        }
+      }
+
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "SELECT" || isEditing) return;
 
@@ -912,21 +3112,44 @@
 
     function doUndo() {
       if (!undoStack.length) return;
-      redoStack.push(JSON.stringify(currentSheet().cells));
-      currentSheet().cells = JSON.parse(undoStack.pop());
+      const sh = currentSheet();
+      redoStack.push(JSON.stringify({
+        cells: sh.cells,
+        merges: sh.merges,
+        freeze: sh.freeze,
+        colWidths: sh.colWidths,
+        rowHeights: sh.rowHeights
+      }));
+      const prev = JSON.parse(undoStack.pop());
+      sh.cells = prev.cells || prev;
+      sh.merges = Array.isArray(prev.merges) ? prev.merges : [];
+      sh.freeze = prev.freeze || { rows: 0, cols: 0 };
+      sh.colWidths = prev.colWidths || {};
+      sh.rowHeights = prev.rowHeights || {};
       saveWorkbook();
       renderCells();
     }
 
     function doRedo() {
       if (!redoStack.length) return;
-      undoStack.push(JSON.stringify(currentSheet().cells));
-      currentSheet().cells = JSON.parse(redoStack.pop());
+      const sh = currentSheet();
+      undoStack.push(JSON.stringify({
+        cells: sh.cells,
+        merges: sh.merges,
+        freeze: sh.freeze,
+        colWidths: sh.colWidths,
+        rowHeights: sh.rowHeights
+      }));
+      const next = JSON.parse(redoStack.pop());
+      sh.cells = next.cells || next;
+      sh.merges = Array.isArray(next.merges) ? next.merges : [];
+      sh.freeze = next.freeze || { rows: 0, cols: 0 };
+      sh.colWidths = next.colWidths || {};
+      sh.rowHeights = next.rowHeights || {};
       saveWorkbook();
       renderCells();
     }
 
-    // Toolbar Button Handlers
     document.getElementById("btnUndo").addEventListener("click", doUndo);
     document.getElementById("btnRedo").addEventListener("click", doRedo);
     document.getElementById("btnBold").addEventListener("click", () => toggleStyleOnSelection("bold"));
@@ -934,54 +3157,496 @@
     document.getElementById("btnUnderline").addEventListener("click", () => toggleStyleOnSelection("underline"));
     document.getElementById("colorText").addEventListener("input", (e) => applyStyleToSelection({ color: e.target.value }));
     document.getElementById("colorFill").addEventListener("input", (e) => applyStyleToSelection({ fill: e.target.value }));
+    document.getElementById("btnClearFill").addEventListener("click", () => applyStyleToSelection({ fill: undefined }));
+    document.getElementById("btnWrapText").addEventListener("click", () => toggleStyleOnSelection("wrap"));
     document.getElementById("btnAlignLeft").addEventListener("click", () => applyStyleToSelection({ align: "left" }));
     document.getElementById("btnAlignCenter").addEventListener("click", () => applyStyleToSelection({ align: "center" }));
     document.getElementById("btnAlignRight").addEventListener("click", () => applyStyleToSelection({ align: "right" }));
+    document.getElementById("btnVAlignTop").addEventListener("click", () => applyStyleToSelection({ vAlign: "top" }));
+    document.getElementById("btnVAlignMiddle").addEventListener("click", () => applyStyleToSelection({ vAlign: "middle" }));
+    document.getElementById("btnVAlignBottom").addEventListener("click", () => applyStyleToSelection({ vAlign: "bottom" }));
     document.getElementById("selectFormat").addEventListener("change", (e) => applyStyleToSelection({ format: e.target.value }));
 
-    document.getElementById("btnSortAsc").addEventListener("click", () => sortColumn(true));
-    document.getElementById("btnSortDesc").addEventListener("click", () => sortColumn(false));
+    const bordersPopover = document.getElementById("bordersPopover");
+    const btnBordersMenu = document.getElementById("btnBordersMenu");
+    const freezePopover = document.getElementById("freezePopover");
+    const btnFreezeMenu = document.getElementById("btnFreezeMenu");
 
-    function sortColumn(asc) {
+    function closeBordersPopover() {
+      bordersPopover.classList.add("hidden");
+    }
+    function closeFreezePopover() {
+      freezePopover.classList.add("hidden");
+    }
+
+    btnBordersMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeFreezePopover();
+      bordersPopover.classList.toggle("hidden");
+    });
+    btnFreezeMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeBordersPopover();
+      freezePopover.classList.toggle("hidden");
+    });
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("bordersMenuContainer").contains(e.target)) {
+        closeBordersPopover();
+      }
+      if (!document.getElementById("freezeMenuContainer").contains(e.target)) {
+        closeFreezePopover();
+      }
+    });
+
+    document.getElementById("btnFreezeTopRow").addEventListener("click", () => {
+      pushUndo();
+      const sh = currentSheet();
+      sh.freeze = { rows: 1, cols: sh.freeze?.cols || 0 };
+      closeFreezePopover();
+      saveWorkbook();
+      applyFreezeAndDimensions();
+      showToast("Froze top row");
+    });
+    document.getElementById("btnFreezeFirstCol").addEventListener("click", () => {
+      pushUndo();
+      const sh = currentSheet();
+      sh.freeze = { rows: sh.freeze?.rows || 0, cols: 1 };
+      closeFreezePopover();
+      saveWorkbook();
+      applyFreezeAndDimensions();
+      showToast("Froze first column");
+    });
+    document.getElementById("btnFreezeActiveCell").addEventListener("click", () => {
+      closeFreezePopover();
+      if (activeCell.r === 0 && activeCell.c === 0) {
+        showToast("Select a cell below/right of headers (e.g. B2) to freeze panes");
+        return;
+      }
+      pushUndo();
+      currentSheet().freeze = { rows: activeCell.r, cols: activeCell.c };
+      saveWorkbook();
+      applyFreezeAndDimensions();
+      showToast("Froze panes at " + cellId(activeCell.r, activeCell.c));
+    });
+    document.getElementById("btnUnfreeze").addEventListener("click", () => {
+      pushUndo();
+      currentSheet().freeze = { rows: 0, cols: 0 };
+      closeFreezePopover();
+      saveWorkbook();
+      applyFreezeAndDimensions();
+      showToast("Panes unfrozen");
+    });
+
+    function applyBordersMode(mode) {
       pushUndo();
       const sheet = currentSheet();
-      const col = activeCell.c;
-      const nonEmptyRows = [];
-      for (let r = 1; r < NUM_ROWS; r++) {
-        let hasData = false;
-        const rowData = {};
-        for (let c = 0; c < NUM_COLS; c++) {
+      const { r1, r2, c1, c2 } = getSelectionBounds();
+      for (let r = r1; r <= r2; r++) {
+        for (let c = c1; c <= c2; c++) {
           const id = cellId(r, c);
-          if (sheet.cells[id] && sheet.cells[id].raw !== "") {
-            hasData = true;
-            rowData[c] = sheet.cells[id];
+          if (!sheet.cells[id]) sheet.cells[id] = { raw: "" };
+          if (!sheet.cells[id].style) sheet.cells[id].style = {};
+          const st = sheet.cells[id].style;
+
+          if (mode === "clear") {
+            delete st.borderTop;
+            delete st.borderRight;
+            delete st.borderBottom;
+            delete st.borderLeft;
+          } else if (mode === "all") {
+            const line = "1px solid #111827";
+            if (r === r1) st.borderTop = line;
+            else delete st.borderTop;
+            if (c === c1) st.borderLeft = line;
+            else delete st.borderLeft;
+            st.borderRight = line;
+            st.borderBottom = line;
+          } else if (mode === "outer" || mode === "thick") {
+            const line = mode === "thick" ? "2px solid #111827" : "1px solid #111827";
+            if (r === r1) st.borderTop = line;
+            else delete st.borderTop;
+            if (r === r2) st.borderBottom = line;
+            else delete st.borderBottom;
+            if (c === c1) st.borderLeft = line;
+            else delete st.borderLeft;
+            if (c === c2) st.borderRight = line;
+            else delete st.borderRight;
+          } else if (mode === "top" && r === r1) {
+            st.borderTop = "1px solid #111827";
+          } else if (mode === "bottom" && r === r2) {
+            st.borderBottom = "1px solid #111827";
+          } else if (mode === "left" && c === c1) {
+            st.borderLeft = "1px solid #111827";
+          } else if (mode === "right" && c === c2) {
+            st.borderRight = "1px solid #111827";
           }
         }
-        if (hasData) nonEmptyRows.push({ r, rowData });
       }
-      nonEmptyRows.sort((a, b) => {
-        const va = a.rowData[col]?.raw ?? "";
-        const vb = b.rowData[col]?.raw ?? "";
-        const na = Number(va), nb = Number(vb);
-        if (!isNaN(na) && !isNaN(nb) && va !== "" && vb !== "") {
-          return asc ? na - nb : nb - na;
-        }
-        return asc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
-      });
-      // Clear rows 1..N and write sorted
-      for (let r = 1; r < NUM_ROWS; r++) {
-        for (let c = 0; c < NUM_COLS; c++) delete sheet.cells[cellId(r, c)];
-      }
-      nonEmptyRows.forEach((item, idx) => {
-        const targetR = idx + 1;
-        for (const c in item.rowData) {
-          sheet.cells[cellId(targetR, Number(c))] = item.rowData[c];
-        }
-      });
+      closeBordersPopover();
       saveWorkbook();
       renderCells();
-      showToast(asc ? "Sorted A → Z" : "Sorted Z → A");
     }
+
+    document.getElementById("btnBorderAll").addEventListener("click", () => applyBordersMode("all"));
+    document.getElementById("btnBorderOuter").addEventListener("click", () => applyBordersMode("outer"));
+    document.getElementById("btnBorderThick").addEventListener("click", () => applyBordersMode("thick"));
+    document.getElementById("btnBorderTop").addEventListener("click", () => applyBordersMode("top"));
+    document.getElementById("btnBorderBottom").addEventListener("click", () => applyBordersMode("bottom"));
+    document.getElementById("btnBorderLeft").addEventListener("click", () => applyBordersMode("left"));
+    document.getElementById("btnBorderRight").addEventListener("click", () => applyBordersMode("right"));
+    document.getElementById("btnBorderClear").addEventListener("click", () => applyBordersMode("clear"));
+
+    document.getElementById("btnMergeCells").addEventListener("click", () => {
+      const sheet = currentSheet();
+      const { r1, r2, c1, c2 } = getSelectionBounds();
+      const overlapping = findOverlappingMerges(sheet, r1, r2, c1, c2);
+
+      if (overlapping.length > 0) {
+        pushUndo();
+        const removeSet = new Set(overlapping);
+        sheet.merges = sheet.merges.filter(m => !removeSet.has(m));
+        saveWorkbook();
+        renderCells();
+        showToast("Cells unmerged");
+        return;
+      }
+
+      if (r1 === r2 && c1 === c2) {
+        showToast("Select 2 or more adjacent cells to merge");
+        return;
+      }
+
+      pushUndo();
+      const anchorId = cellId(r1, c1);
+      let firstVal = sheet.cells[anchorId]?.raw ?? "";
+      for (let r = r1; r <= r2; r++) {
+        for (let c = c1; c <= c2; c++) {
+          if (r === r1 && c === c1) continue;
+          const id = cellId(r, c);
+          if (sheet.cells[id]) {
+            if (firstVal === "" && sheet.cells[id].raw !== undefined && sheet.cells[id].raw !== "") {
+              firstVal = sheet.cells[id].raw;
+            }
+            sheet.cells[id].raw = "";
+          }
+        }
+      }
+      if (!sheet.cells[anchorId]) sheet.cells[anchorId] = { raw: firstVal };
+      else sheet.cells[anchorId].raw = firstVal;
+
+      sheet.merges.push({ r1, c1, r2, c2 });
+      activeCell = { r: r1, c: c1 };
+      selectionEnd = { r: r2, c: c2 };
+      saveWorkbook();
+      renderCells();
+      showToast("Cells merged");
+    });
+
+    const quickBarEl = document.getElementById("formulaQuickBar");
+    const btnToggleQuickBar = document.getElementById("btnToggleQuickBar");
+    const quickBarToggleLabel = document.getElementById("quickBarToggleLabel");
+    const quickFormulaListEl = document.getElementById("quickFormulaList");
+    const quickFormulaNewInput = document.getElementById("quickFormulaNewInput");
+    const btnAddQuickFormula = document.getElementById("btnAddQuickFormula");
+
+    function insertQuickFormulaIntoActiveCell(formulaText) {
+      if (isEditing) commitEdit();
+      const val = formulaText;
+      const isZeroArg = /^=\s*(TODAY|NOW|PI)\s*\(\s*\)\s*$/i.test(val);
+      const currentVal = formulaInput.value;
+      const canNest =
+        document.activeElement === formulaInput &&
+        currentVal.trimStart().startsWith("=") &&
+        currentVal.trim() !== "=" &&
+        canInsertRefAtCaret(currentVal, formulaInput.selectionStart ?? currentVal.length);
+
+      if (canNest) {
+        const snippet = val.replace(/^=/, "");
+        const start = formulaInput.selectionStart ?? currentVal.length;
+        const end = formulaInput.selectionEnd ?? currentVal.length;
+        const next = currentVal.slice(0, start) + snippet + currentVal.slice(end);
+        formulaInput.value = next;
+        const parenIdx = isZeroArg ? -1 : snippet.indexOf("()");
+        const caret = parenIdx >= 0 ? start + parenIdx + 1 : start + snippet.length;
+        formulaInput.focus();
+        formulaInput.setSelectionRange(caret, caret);
+      } else {
+        formulaInput.value = val;
+        const parenIdx = isZeroArg ? -1 : val.indexOf("()");
+        const caret = parenIdx >= 0 ? parenIdx + 1 : val.length;
+        formulaInput.focus();
+        formulaInput.setSelectionRange(caret, caret);
+      }
+      formulaBarDirty = true;
+      formulaPickingArmed = true;
+      targetRefSpan = null;
+      lastInsertedRefSpan = null;
+      updateFormulaReferenceUI(formulaInput);
+    }
+
+    function renderQuickBar() {
+      quickBarEl.classList.toggle("hidden", !quickBarState.enabled);
+      btnToggleQuickBar.classList.toggle("active", quickBarState.enabled);
+      btnToggleQuickBar.setAttribute("aria-pressed", quickBarState.enabled ? "true" : "false");
+      quickBarToggleLabel.textContent = quickBarState.enabled ? "Quick: On" : "Quick: Off";
+
+      quickFormulaListEl.innerHTML = "";
+      if (quickBarState.items.length === 0) {
+        const emptyMsg = document.createElement("span");
+        emptyMsg.className = "text-xs text-gray-400";
+        emptyMsg.textContent = "No saved formulas — add one on the left.";
+        quickFormulaListEl.appendChild(emptyMsg);
+        return;
+      }
+
+      quickBarState.items.forEach((formulaText, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "quick-chip";
+
+        const insertBtn = document.createElement("button");
+        insertBtn.type = "button";
+        insertBtn.className = "quick-chip-btn";
+        insertBtn.textContent = formulaText;
+        insertBtn.title = "Insert " + formulaText;
+        insertBtn.addEventListener("mousedown", (e) => e.preventDefault());
+        insertBtn.addEventListener("click", () => insertQuickFormulaIntoActiveCell(formulaText));
+
+        const moveLeftBtn = document.createElement("button");
+        moveLeftBtn.type = "button";
+        moveLeftBtn.className = "quick-chip-act";
+        moveLeftBtn.textContent = "◀";
+        moveLeftBtn.title = "Move earlier";
+        moveLeftBtn.disabled = idx === 0;
+        moveLeftBtn.addEventListener("click", () => {
+          if (idx === 0) return;
+          const tmp = quickBarState.items[idx - 1];
+          quickBarState.items[idx - 1] = quickBarState.items[idx];
+          quickBarState.items[idx] = tmp;
+          saveQuickBarState();
+          renderQuickBar();
+        });
+
+        const moveRightBtn = document.createElement("button");
+        moveRightBtn.type = "button";
+        moveRightBtn.className = "quick-chip-act";
+        moveRightBtn.textContent = "▶";
+        moveRightBtn.title = "Move later";
+        moveRightBtn.disabled = idx === quickBarState.items.length - 1;
+        moveRightBtn.addEventListener("click", () => {
+          if (idx >= quickBarState.items.length - 1) return;
+          const tmp = quickBarState.items[idx + 1];
+          quickBarState.items[idx + 1] = quickBarState.items[idx];
+          quickBarState.items[idx] = tmp;
+          saveQuickBarState();
+          renderQuickBar();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "quick-chip-act del";
+        delBtn.textContent = "×";
+        delBtn.title = "Delete formula";
+        delBtn.addEventListener("click", () => {
+          quickBarState.items.splice(idx, 1);
+          saveQuickBarState();
+          renderQuickBar();
+        });
+
+        chip.appendChild(insertBtn);
+        chip.appendChild(moveLeftBtn);
+        chip.appendChild(moveRightBtn);
+        chip.appendChild(delBtn);
+        quickFormulaListEl.appendChild(chip);
+      });
+    }
+
+    function addCustomQuickFormula() {
+      const raw = quickFormulaNewInput.value.trim();
+      if (!raw) return;
+      quickBarState.items.push(raw);
+      quickFormulaNewInput.value = "";
+      saveQuickBarState();
+      renderQuickBar();
+      showToast("Added " + raw);
+    }
+
+    btnToggleQuickBar.addEventListener("click", () => {
+      quickBarState.enabled = !quickBarState.enabled;
+      saveQuickBarState();
+      renderQuickBar();
+    });
+    btnAddQuickFormula.addEventListener("click", addCustomQuickFormula);
+    quickFormulaNewInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addCustomQuickFormula();
+      }
+    });
+
+    const FORMULA_CATALOG = [
+      { category: "Date & Time", name: "DATE", insert: "=DATE()", sig: "=DATE(year, month, day)", desc: "Build a date from year, month, day" },
+      { category: "Date & Time", name: "DAY", insert: "=DAY()", sig: "=DAY(date)", desc: "Day of the month (1–31)" },
+      { category: "Date & Time", name: "HOUR", insert: "=HOUR()", sig: "=HOUR(time)", desc: "Hour of the day (0–23)" },
+      { category: "Date & Time", name: "MINUTE", insert: "=MINUTE()", sig: "=MINUTE(time)", desc: "Minute of the hour (0–59)" },
+      { category: "Date & Time", name: "MONTH", insert: "=MONTH()", sig: "=MONTH(date)", desc: "Month of the year (1–12)" },
+      { category: "Date & Time", name: "NOW", insert: "=NOW()", sig: "=NOW()", desc: "Current local date and time" },
+      { category: "Date & Time", name: "SECOND", insert: "=SECOND()", sig: "=SECOND(time)", desc: "Second of the minute (0–59)" },
+      { category: "Date & Time", name: "TIME", insert: "=TIME()", sig: "=TIME(hour, min, sec)", desc: "Build a time from hour, min, sec" },
+      { category: "Date & Time", name: "TODAY", insert: "=TODAY()", sig: "=TODAY()", desc: "Current local date" },
+      { category: "Date & Time", name: "YEAR", insert: "=YEAR()", sig: "=YEAR(date)", desc: "Year from a date" },
+
+      { category: "Math", name: "ABS", insert: "=ABS()", sig: "=ABS(num)", desc: "Absolute value of a number" },
+      { category: "Math", name: "ADD (+)", insert: "=+", sig: "=A1+B1", desc: "Add two numbers or cells" },
+      { category: "Math", name: "CEILING", insert: "=CEILING()", sig: "=CEILING(num)", desc: "Round number up to integer" },
+      { category: "Math", name: "COS", insert: "=COS()", sig: "=COS(rad)", desc: "Cosine of angle in radians" },
+      { category: "Math", name: "DIVIDE (/)", insert: "=/", sig: "=A1/B1", desc: "Divide one value by another" },
+      { category: "Math", name: "EXP", insert: "=EXP()", sig: "=EXP(num)", desc: "e raised to the given power" },
+      { category: "Math", name: "EXPONENT (^)", insert: "=^", sig: "=A1^B1", desc: "Raise base to exponent" },
+      { category: "Math", name: "FLOOR", insert: "=FLOOR()", sig: "=FLOOR(num)", desc: "Round number down to integer" },
+      { category: "Math", name: "INT", insert: "=INT()", sig: "=INT(num)", desc: "Integer part of a number" },
+      { category: "Math", name: "LN", insert: "=LN()", sig: "=LN(num)", desc: "Natural logarithm (base e)" },
+      { category: "Math", name: "LOG", insert: "=LOG()", sig: "=LOG(num, base)", desc: "Logarithm with custom base" },
+      { category: "Math", name: "LOG10", insert: "=LOG10()", sig: "=LOG10(num)", desc: "Base-10 logarithm" },
+      { category: "Math", name: "MOD", insert: "=MOD()", sig: "=MOD(num, divisor)", desc: "Remainder after division" },
+      { category: "Math", name: "MULTIPLY (*)", insert: "=*", sig: "=A1*B1", desc: "Multiply two numbers or cells" },
+      { category: "Math", name: "PI", insert: "=PI()", sig: "=PI()", desc: "Mathematical constant Pi" },
+      { category: "Math", name: "POWER", insert: "=POWER()", sig: "=POWER(base, exp)", desc: "Raise base to exponent" },
+      { category: "Math", name: "PRODUCT", insert: "=PRODUCT()", sig: "=PRODUCT(A1:A5)", desc: "Multiply all numbers in range" },
+      { category: "Math", name: "RATIO", insert: "=RATIO()", sig: "=RATIO(a, b)", desc: "Compute ratio a / b" },
+      { category: "Math", name: "ROUND", insert: "=ROUND()", sig: "=ROUND(num, digits)", desc: "Round to nearest decimals" },
+      { category: "Math", name: "ROUNDDOWN", insert: "=ROUNDDOWN()", sig: "=ROUNDDOWN(num, digits)", desc: "Round down toward zero" },
+      { category: "Math", name: "ROUNDUP", insert: "=ROUNDUP()", sig: "=ROUNDUP(num, digits)", desc: "Round up away from zero" },
+      { category: "Math", name: "SIGN", insert: "=SIGN()", sig: "=SIGN(num)", desc: "Sign of a number (-1, 0, 1)" },
+      { category: "Math", name: "SIN", insert: "=SIN()", sig: "=SIN(rad)", desc: "Sine of angle in radians" },
+      { category: "Math", name: "SQRT", insert: "=SQRT()", sig: "=SQRT(num)", desc: "Positive square root" },
+      { category: "Math", name: "SUBTRACT (-)", insert: "=-", sig: "=A1-B1", desc: "Subtract one value from another" },
+      { category: "Math", name: "SUM", insert: "=SUM()", sig: "=SUM(A1:A5)", desc: "Add all numbers in range" },
+      { category: "Math", name: "TAN", insert: "=TAN()", sig: "=TAN(rad)", desc: "Tangent of angle in radians" },
+      { category: "Math", name: "TRUNC", insert: "=TRUNC()", sig: "=TRUNC(num)", desc: "Remove fractional digits" },
+
+      { category: "Statistical", name: "AVERAGE", insert: "=AVERAGE()", sig: "=AVERAGE(A1:A5)", desc: "Arithmetic mean of values" },
+      { category: "Statistical", name: "COUNT", insert: "=COUNT()", sig: "=COUNT(A1:A5)", desc: "Count numeric values in range" },
+      { category: "Statistical", name: "COUNTA", insert: "=COUNTA()", sig: "=COUNTA(A1:A5)", desc: "Count non-empty cells in range" },
+      { category: "Statistical", name: "MAX", insert: "=MAX()", sig: "=MAX(A1:A5)", desc: "Largest number in range" },
+      { category: "Statistical", name: "MEDIAN", insert: "=MEDIAN()", sig: "=MEDIAN(A1:A5)", desc: "Middle value of numbers" },
+      { category: "Statistical", name: "MIN", insert: "=MIN()", sig: "=MIN(A1:A5)", desc: "Smallest number in range" },
+
+      { category: "Logical", name: "AND", insert: "=AND()", sig: "=AND(cond1, cond2)", desc: "TRUE if all conditions are true" },
+      { category: "Logical", name: "IF", insert: "=IF()", sig: "=IF(cond, yes, no)", desc: "Return value based on condition" },
+      { category: "Logical", name: "IFERROR", insert: "=IFERROR()", sig: "=IFERROR(expr, fallback)", desc: "Return fallback if expr errors" },
+      { category: "Logical", name: "NOT", insert: "=NOT()", sig: "=NOT(cond)", desc: "Reverse TRUE / FALSE result" },
+      { category: "Logical", name: "OR", insert: "=OR()", sig: "=OR(cond1, cond2)", desc: "TRUE if any condition is true" },
+
+      { category: "Text", name: "CONCAT", insert: "=CONCAT()", sig: "=CONCAT(A1, B1)", desc: "Join text strings together" },
+      { category: "Text", name: "LEN", insert: "=LEN()", sig: "=LEN(text)", desc: "Number of characters in text" },
+      { category: "Text", name: "LOWER", insert: "=LOWER()", sig: "=LOWER(text)", desc: "Convert text to lowercase" },
+      { category: "Text", name: "TRIM", insert: "=TRIM()", sig: "=TRIM(text)", desc: "Remove extra outer spaces" },
+      { category: "Text", name: "UPPER", insert: "=UPPER()", sig: "=UPPER(text)", desc: "Convert text to uppercase" }
+    ];
+
+    const formulaCatalogModal = document.getElementById("formulaCatalogModal");
+    const formulaCatalogTabs = document.getElementById("formulaCatalogTabs");
+    const formulaCatalogList = document.getElementById("formulaCatalogList");
+    const formulaCatalogSearch = document.getElementById("formulaCatalogSearch");
+    const btnFormulaMenu = document.getElementById("btnFormulaMenu");
+    let activeCatalogCategory = "All (A–Z)";
+
+    function renderFormulaCatalog() {
+      const categories = ["All (A–Z)", "Date & Time", "Math", "Statistical", "Logical", "Text"];
+      formulaCatalogTabs.innerHTML = "";
+      categories.forEach((cat) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "fx-cat-pill" + (cat === activeCatalogCategory ? " active" : "");
+        pill.textContent = cat;
+        pill.addEventListener("click", () => {
+          activeCatalogCategory = cat;
+          renderFormulaCatalog();
+        });
+        formulaCatalogTabs.appendChild(pill);
+      });
+
+      const query = formulaCatalogSearch.value.trim().toLowerCase();
+      const items = FORMULA_CATALOG.filter((item) => {
+        if (activeCatalogCategory !== "All (A–Z)" && item.category !== activeCatalogCategory) return false;
+        if (!query) return true;
+        return item.name.toLowerCase().includes(query) ||
+          item.sig.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+      });
+
+      formulaCatalogList.innerHTML = "";
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "text-xs text-gray-500 text-center py-6";
+        empty.textContent = "No matching formulas found.";
+        formulaCatalogList.appendChild(empty);
+        return;
+      }
+
+      const groupOrder = activeCatalogCategory === "All (A–Z)"
+        ? ["Date & Time", "Math", "Statistical", "Logical", "Text"]
+        : [activeCatalogCategory];
+
+      groupOrder.forEach((catName) => {
+        const groupItems = items
+          .filter(it => it.category === catName)
+          .sort((a, b) => a.name.localeCompare(b.name));
+        if (groupItems.length === 0) return;
+
+        const hdr = document.createElement("div");
+        hdr.className = "fx-group-title";
+        hdr.textContent = `${catName} (${groupItems.length})`;
+        formulaCatalogList.appendChild(hdr);
+
+        groupItems.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fx-item-btn";
+
+          const sigSpan = document.createElement("span");
+          sigSpan.className = "fx-item-sig";
+          sigSpan.textContent = item.sig;
+
+          const descSpan = document.createElement("span");
+          descSpan.className = "fx-item-desc";
+          descSpan.textContent = item.desc;
+
+          btn.appendChild(sigSpan);
+          btn.appendChild(descSpan);
+          btn.addEventListener("mousedown", (e) => e.preventDefault());
+          btn.addEventListener("click", () => {
+            closeFormulaCatalog();
+            insertQuickFormulaIntoActiveCell(item.insert);
+          });
+          formulaCatalogList.appendChild(btn);
+        });
+      });
+    }
+
+    function openFormulaCatalog() {
+      closeBordersPopover();
+      closeFreezePopover();
+      formulaCatalogSearch.value = "";
+      renderFormulaCatalog();
+      formulaCatalogModal.classList.remove("hidden");
+      formulaCatalogModal.classList.add("flex");
+      formulaCatalogSearch.focus();
+    }
+
+    function closeFormulaCatalog() {
+      formulaCatalogModal.classList.add("hidden");
+      formulaCatalogModal.classList.remove("flex");
+    }
+
+    btnFormulaMenu.addEventListener("mousedown", (e) => e.preventDefault());
+    btnFormulaMenu.addEventListener("click", openFormulaCatalog);
+    document.getElementById("btnCloseFormulaCatalog").addEventListener("click", closeFormulaCatalog);
+    formulaCatalogModal.addEventListener("click", (e) => {
+      if (e.target === formulaCatalogModal) closeFormulaCatalog();
+    });
+    formulaCatalogSearch.addEventListener("input", renderFormulaCatalog);
 
     document.getElementById("btnInsertRow").addEventListener("click", () => {
       pushUndo();
@@ -995,6 +3660,25 @@
         }
       }
       for (let c = 0; c < NUM_COLS; c++) delete sheet.cells[cellId(targetR, c)];
+
+      const nextRowHeights = {};
+      for (const key in sheet.rowHeights) {
+        const rk = parseInt(key, 10);
+        if (!isNaN(rk)) {
+          if (rk >= targetR && rk + 1 < NUM_ROWS) nextRowHeights[rk + 1] = sheet.rowHeights[key];
+          else if (rk < targetR) nextRowHeights[rk] = sheet.rowHeights[key];
+        }
+      }
+      sheet.rowHeights = nextRowHeights;
+      if (sheet.freeze && sheet.freeze.rows > targetR) {
+        sheet.freeze.rows = Math.min(NUM_ROWS - 1, sheet.freeze.rows + 1);
+      }
+
+      sheet.merges = (sheet.merges || []).map(m => {
+        if (m.r1 >= targetR) return { ...m, r1: Math.min(NUM_ROWS - 1, m.r1 + 1), r2: Math.min(NUM_ROWS - 1, m.r2 + 1) };
+        if (m.r2 >= targetR) return { ...m, r2: Math.min(NUM_ROWS - 1, m.r2 + 1) };
+        return m;
+      });
       saveWorkbook();
       renderCells();
     });
@@ -1011,11 +3695,103 @@
         }
       }
       for (let c = 0; c < NUM_COLS; c++) delete sheet.cells[cellId(NUM_ROWS - 1, c)];
+
+      const nextRowHeights = {};
+      for (const key in sheet.rowHeights) {
+        const rk = parseInt(key, 10);
+        if (!isNaN(rk)) {
+          if (rk > targetR) nextRowHeights[rk - 1] = sheet.rowHeights[key];
+          else if (rk < targetR) nextRowHeights[rk] = sheet.rowHeights[key];
+        }
+      }
+      sheet.rowHeights = nextRowHeights;
+      if (sheet.freeze && sheet.freeze.rows > targetR) {
+        sheet.freeze.rows = Math.max(0, sheet.freeze.rows - 1);
+      }
+
+      sheet.merges = (sheet.merges || []).map(m => {
+        if (m.r2 < targetR) return m;
+        if (m.r1 > targetR) return { ...m, r1: m.r1 - 1, r2: m.r2 - 1 };
+        if (m.r2 > m.r1) return { ...m, r2: m.r2 - 1 };
+        return null;
+      }).filter(m => m && (m.r2 > m.r1 || m.c2 > m.c1));
       saveWorkbook();
       renderCells();
     });
 
-    // Sheet Tabs
+    document.getElementById("btnInsertCol").addEventListener("click", () => {
+      pushUndo();
+      const sheet = currentSheet();
+      const targetC = activeCell.c;
+      for (let c = NUM_COLS - 1; c > targetC; c--) {
+        for (let r = 0; r < NUM_ROWS; r++) {
+          const prev = sheet.cells[cellId(r, c - 1)];
+          if (prev) sheet.cells[cellId(r, c)] = prev;
+          else delete sheet.cells[cellId(r, c)];
+        }
+      }
+      for (let r = 0; r < NUM_ROWS; r++) delete sheet.cells[cellId(r, targetC)];
+
+      const nextColWidths = {};
+      for (const key in sheet.colWidths) {
+        const ck = parseInt(key, 10);
+        if (!isNaN(ck)) {
+          if (ck >= targetC && ck + 1 < NUM_COLS) nextColWidths[ck + 1] = sheet.colWidths[key];
+          else if (ck < targetC) nextColWidths[ck] = sheet.colWidths[key];
+        }
+      }
+      sheet.colWidths = nextColWidths;
+      if (sheet.freeze && sheet.freeze.cols > targetC) {
+        sheet.freeze.cols = Math.min(NUM_COLS - 1, sheet.freeze.cols + 1);
+      }
+
+      sheet.merges = (sheet.merges || []).map(m => {
+        if (m.c1 >= targetC) return { ...m, c1: Math.min(NUM_COLS - 1, m.c1 + 1), c2: Math.min(NUM_COLS - 1, m.c2 + 1) };
+        if (m.c2 >= targetC) return { ...m, c2: Math.min(NUM_COLS - 1, m.c2 + 1) };
+        return m;
+      });
+      saveWorkbook();
+      renderCells();
+      showToast("Inserted column");
+    });
+
+    document.getElementById("btnDeleteCol").addEventListener("click", () => {
+      pushUndo();
+      const sheet = currentSheet();
+      const targetC = activeCell.c;
+      for (let c = targetC; c < NUM_COLS - 1; c++) {
+        for (let r = 0; r < NUM_ROWS; r++) {
+          const next = sheet.cells[cellId(r, c + 1)];
+          if (next) sheet.cells[cellId(r, c)] = next;
+          else delete sheet.cells[cellId(r, c)];
+        }
+      }
+      for (let r = 0; r < NUM_ROWS; r++) delete sheet.cells[cellId(r, NUM_COLS - 1)];
+
+      const nextColWidths = {};
+      for (const key in sheet.colWidths) {
+        const ck = parseInt(key, 10);
+        if (!isNaN(ck)) {
+          if (ck > targetC) nextColWidths[ck - 1] = sheet.colWidths[key];
+          else if (ck < targetC) nextColWidths[ck] = sheet.colWidths[key];
+        }
+      }
+      sheet.colWidths = nextColWidths;
+      if (sheet.freeze && sheet.freeze.cols > targetC) {
+        sheet.freeze.cols = Math.max(0, sheet.freeze.cols - 1);
+      }
+
+      sheet.merges = (sheet.merges || []).map(m => {
+        if (m.c2 < targetC) return m;
+        if (m.c1 > targetC) return { ...m, c1: m.c1 - 1, c2: m.c2 - 1 };
+        if (m.c2 > m.c1) return { ...m, c2: m.c2 - 1 };
+        return null;
+      }).filter(m => m && (m.r2 > m.r1 || m.c2 > m.c1));
+      saveWorkbook();
+      renderCells();
+      showToast("Deleted column");
+    });
+
     function renderTabs() {
       const bar = document.getElementById("sheetTabsBar");
       bar.innerHTML = "";
@@ -1024,6 +3800,7 @@
         btn.className = "sheet-tab" + (idx === workbook.activeSheetIndex ? " active" : "");
         btn.textContent = sh.name;
         btn.addEventListener("click", () => {
+          if (formulaBarDirty) commitFormulaBarEdit();
           workbook.activeSheetIndex = idx;
           activeCell = { r: 0, c: 0 };
           selectionEnd = { r: 0, c: 0 };
@@ -1034,12 +3811,20 @@
         bar.appendChild(btn);
       });
       const addBtn = document.createElement("button");
-      addBtn.className = "px-3 h-full text-sm font-bold text-gray-600 hover:bg-gray-200";
+      addBtn.type = "button";
+      addBtn.className = "px-3 h-full text-sm font-bold text-gray-600 hover:bg-gray-200 cursor-pointer";
       addBtn.textContent = "+";
       addBtn.title = "Add Sheet";
       addBtn.addEventListener("click", () => {
         const num = workbook.sheets.length + 1;
-        workbook.sheets.push({ name: "Sheet" + num, cells: {} });
+        workbook.sheets.push({
+          name: "Sheet" + num,
+          merges: [],
+          freeze: { rows: 0, cols: 0 },
+          colWidths: {},
+          rowHeights: {},
+          cells: {}
+        });
         workbook.activeSheetIndex = workbook.sheets.length - 1;
         saveWorkbook();
         renderTabs();
@@ -1048,15 +3833,96 @@
       bar.appendChild(addBtn);
     }
 
-    // Export Excel (.xlsx)
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" || ch === "\n") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(field.trim());
+            if (row.some(v => v !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
     document.getElementById("btnExportXlsx").addEventListener("click", () => {
       if (typeof XLSX === "undefined") {
-        showToast("Excel library loading error");
+        showToast("Offline mode: Excel (.xlsx) requires online SheetJS; use Export CSV offline.");
         return;
       }
-      const wb = XLSX.utils.book_new();
-      workbook.sheets.forEach((sheet) => {
-        const aoa = [];
+      try {
+        const wb = XLSX.utils.book_new();
+        workbook.sheets.forEach((sheet) => {
+          const aoa = [];
+          let maxR = 0, maxC = 0;
+          for (const id in sheet.cells) {
+            const p = parseCellId(id);
+            if (p && sheet.cells[id].raw !== "") {
+              if (p.r > maxR) maxR = p.r;
+              if (p.c > maxC) maxC = p.c;
+            }
+          }
+          for (let r = 0; r <= maxR; r++) {
+            const row = [];
+            for (let c = 0; c <= maxC; c++) {
+              const id = cellId(r, c);
+              const raw = sheet.cells[id]?.raw ?? "";
+              if (typeof raw === "string" && raw.startsWith("=")) {
+                row.push({ f: raw.slice(1) });
+              } else {
+                const val = evaluateCell(id, sheet);
+                row.push(val);
+              }
+            }
+            aoa.push(row);
+          }
+          const ws = XLSX.utils.aoa_to_sheet(aoa);
+          if (Array.isArray(sheet.merges) && sheet.merges.length > 0) {
+            ws["!merges"] = sheet.merges.map(m => ({ s: { r: m.r1, c: m.c1 }, e: { r: m.r2, c: m.c2 } }));
+          }
+          XLSX.utils.book_append_sheet(wb, ws, sheet.name || "Sheet");
+        });
+        const fileName = (workbook.title || "Spreadsheet").replace(/[\\/:*?"<>|]/g, "_") + ".xlsx";
+        XLSX.writeFile(wb, fileName);
+        showToast("File saved successfully.");
+      } catch (err) {
+        showToast("Unable to save exported file.");
+      }
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      try {
+        const sheet = currentSheet();
         let maxR = 0, maxC = 0;
         for (const id in sheet.cells) {
           const p = parseCellId(id);
@@ -1065,63 +3931,34 @@
             if (p.c > maxC) maxC = p.c;
           }
         }
+        const lines = [];
         for (let r = 0; r <= maxR; r++) {
           const row = [];
           for (let c = 0; c <= maxC; c++) {
-            const id = cellId(r, c);
-            const raw = sheet.cells[id]?.raw ?? "";
-            if (typeof raw === "string" && raw.startsWith("=")) {
-              row.push({ f: raw.slice(1) });
-            } else {
-              const val = evaluateCell(id, sheet);
-              row.push(val);
+            let val = evaluateCell(cellId(r, c), sheet);
+            val = val === undefined || val === null ? "" : String(val);
+            if (val.includes(",") || val.includes('"') || val.includes("\n")) {
+              val = '"' + val.replace(/"/g, '""') + '"';
             }
+            row.push(val);
           }
-          aoa.push(row);
+          lines.push(row.join(","));
         }
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
-        XLSX.utils.book_append_sheet(wb, ws, sheet.name || "Sheet");
-      });
-      const fileName = (workbook.title || "Spreadsheet").replace(/[\\/:*?"<>|]/g, "_") + ".xlsx";
-      XLSX.writeFile(wb, fileName);
-      showToast("Exported Excel (.xlsx)");
+        const csvText = lines.join("\n");
+        const fileName = `${currentSheet().name}.csv`;
+        const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("File saved successfully.");
+      } catch (err) {
+        showToast("Unable to save exported file.");
+      }
     });
 
-    // Export CSV
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      const sheet = currentSheet();
-      let maxR = 0, maxC = 0;
-      for (const id in sheet.cells) {
-        const p = parseCellId(id);
-        if (p && sheet.cells[id].raw !== "") {
-          if (p.r > maxR) maxR = p.r;
-          if (p.c > maxC) maxC = p.c;
-        }
-      }
-      const lines = [];
-      for (let r = 0; r <= maxR; r++) {
-        const row = [];
-        for (let c = 0; c <= maxC; c++) {
-          let val = evaluateCell(cellId(r, c), sheet);
-          val = val === undefined || val === null ? "" : String(val);
-          if (val.includes(",") || val.includes('"') || val.includes("\n")) {
-            val = '"' + val.replace(/"/g, '""') + '"';
-          }
-          row.push(val);
-        }
-        lines.push(row.join(","));
-      }
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${currentSheet().name}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Exported CSV");
-    });
-
-    // Import Excel (.xlsx, .xls) & CSV
     document.getElementById("fileImportInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1129,7 +3966,8 @@
 
       if (ext === "xlsx" || ext === "xls") {
         if (typeof XLSX === "undefined") {
-          showToast("Excel library not loaded");
+          showToast("Offline mode: Excel (.xlsx) requires online SheetJS; import CSV offline.");
+          e.target.value = "";
           return;
         }
         const reader = new FileReader();
@@ -1156,10 +3994,21 @@
                   }
                 }
               }
-              return { name, cells };
+              const merges = Array.isArray(ws["!merges"])
+                ? ws["!merges"]
+                    .filter(m => m.s.r < NUM_ROWS && m.s.c < NUM_COLS)
+                    .map(m => ({
+                      r1: m.s.r,
+                      c1: m.s.c,
+                      r2: Math.min(m.e.r, NUM_ROWS - 1),
+                      c2: Math.min(m.e.c, NUM_COLS - 1)
+                    }))
+                    .filter(m => m.r2 > m.r1 || m.c2 > m.c1)
+                : [];
+              return { name, merges, freeze: { rows: 0, cols: 0 }, colWidths: {}, rowHeights: {}, cells };
             });
             if (workbook.sheets.length === 0) {
-              workbook.sheets = [{ name: "Sheet1", cells: {} }];
+              workbook.sheets = [{ name: "Sheet1", merges: [], freeze: { rows: 0, cols: 0 }, colWidths: {}, rowHeights: {}, cells: {} }];
             }
             workbook.activeSheetIndex = 0;
             workbook.title = file.name.replace(/\.[^/.]+$/, "");
@@ -1171,39 +4020,44 @@
             renderCells();
             showToast("Excel Imported (.xlsx)");
           } catch (err) {
-            showToast("Failed to read Excel file");
+            showToast("Unable to open selected file.");
           }
         };
+        reader.onerror = () => showToast("Unable to open selected file.");
         reader.readAsArrayBuffer(file);
       } else {
-        // CSV Import
         const reader = new FileReader();
         reader.onload = (ev) => {
-          pushUndo();
-          const text = ev.target.result;
-          const rows = text.split(/\r?\n/);
-          const sheet = currentSheet();
-          sheet.cells = {};
-          rows.forEach((line, r) => {
-            if (r >= NUM_ROWS || !line.trim()) return;
-            const cols = line.split(",");
-            cols.forEach((val, c) => {
-              if (c < NUM_COLS) {
-                const cleaned = val.replace(/^"|"$/g, "").trim();
-                if (cleaned !== "") sheet.cells[cellId(r, c)] = { raw: cleaned };
-              }
+          try {
+            pushUndo();
+            const rows = parseCsvRows(String(ev.target.result || ""));
+            const sheet = currentSheet();
+            sheet.cells = {};
+            sheet.merges = [];
+            sheet.freeze = { rows: 0, cols: 0 };
+            sheet.colWidths = {};
+            sheet.rowHeights = {};
+            rows.forEach((cols, r) => {
+              if (r >= NUM_ROWS) return;
+              cols.forEach((val, c) => {
+                if (c < NUM_COLS && val !== "") {
+                  sheet.cells[cellId(r, c)] = { raw: val };
+                }
+              });
             });
-          });
-          saveWorkbook();
-          renderCells();
-          showToast("CSV Imported");
+            saveWorkbook();
+            renderCells();
+            showToast("CSV Imported");
+          } catch (err) {
+            showToast("Unable to open selected file.");
+          }
         };
+        reader.onerror = () => showToast("Unable to open selected file.");
         reader.readAsText(file);
       }
       e.target.value = "";
     });
 
-    // Clear Sheet Modal
     const modal = document.getElementById("confirmModal");
     document.getElementById("btnClearSheet").addEventListener("click", () => {
       modal.classList.remove("hidden");
@@ -1213,9 +4067,20 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
     document.getElementById("btnConfirmClear").addEventListener("click", () => {
       pushUndo();
-      currentSheet().cells = {};
+      const sh = currentSheet();
+      sh.cells = {};
+      sh.merges = [];
+      sh.freeze = { rows: 0, cols: 0 };
+      sh.colWidths = {};
+      sh.rowHeights = {};
       saveWorkbook();
       renderCells();
       modal.classList.add("hidden");
@@ -1223,16 +4088,600 @@
       showToast("Sheet cleared");
     });
 
+    // --- Self-Contained Offline QR Code (ISO 18004 Version 2-M, 25x25 modules) ---
+    const WHATSAPP_URL = "https://wa.me/92315028676";
+
+    function generateQrVersion2M(text) {
+      const N = 25;
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      let gen = [1];
+      for (let i = 0; i < 16; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        const factor = GF_EXP[i];
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], factor);
+        }
+        gen = next;
+      }
+
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
+      if (bytes.length > 26) throw new Error("Payload exceeds QR v2-M byte capacity");
+
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      for (let i = 0; i < 4 && bits.length < 224; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCW = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        dataCW.push(v);
+      }
+      const padBytes = [0xec, 0x11];
+      let pi = 0;
+      while (dataCW.length < 28) {
+        dataCW.push(padBytes[pi % 2]);
+        pi++;
+      }
+
+      const msg = dataCW.concat(new Array(16).fill(0));
+      for (let i = 0; i < 28; i++) {
+        const coef = msg[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            msg[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      const eccCW = msg.slice(28);
+      const allCW = dataCW.concat(eccCW);
+      const allBits = [];
+      for (const cw of allCW) {
+        for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
+      }
+
+      const base = Array.from({ length: N }, () => new Int8Array(N));
+      const reserved = Array.from({ length: N }, () => new Uint8Array(N));
+
+      function placeFinder(r0, c0) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= N || c < 0 || c >= N) continue;
+            reserved[r][c] = 1;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            base[r][c] = (inOuter && (onBorder || inInner)) ? 1 : 0;
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const r = 18 + dr, c = 18 + dc;
+          reserved[r][c] = 1;
+          base[r][c] = (Math.max(Math.abs(dr), Math.abs(dc)) !== 1) ? 1 : 0;
+        }
+      }
+
+      for (let i = 8; i <= N - 9; i++) {
+        reserved[6][i] = 1;
+        base[6][i] = (i % 2 === 0) ? 1 : 0;
+        reserved[i][6] = 1;
+        base[i][6] = (i % 2 === 0) ? 1 : 0;
+      }
+
+      reserved[17][8] = 1;
+      base[17][8] = 1;
+
+      for (let i = 0; i <= 8; i++) {
+        if (i !== 6) {
+          reserved[8][i] = 1;
+          reserved[i][8] = 1;
+        }
+      }
+      for (let i = N - 8; i < N; i++) reserved[8][i] = 1;
+      for (let i = N - 7; i < N; i++) reserved[i][8] = 1;
+
+      let bitIdx = 0;
+      let dirUp = true;
+      for (let c = N - 1; c >= 1; c -= 2) {
+        if (c === 6) c--;
+        for (let step = 0; step < N; step++) {
+          const r = dirUp ? (N - 1 - step) : step;
+          for (let dc = 0; dc < 2; dc++) {
+            const cc = c - dc;
+            if (!reserved[r][cc]) {
+              base[r][cc] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+            }
+          }
+        }
+        dirUp = !dirUp;
+      }
+
+      function applyMaskAndFormat(maskId) {
+        const m = base.map(row => new Uint8Array(row));
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (reserved[r][c]) continue;
+            let flip = false;
+            switch (maskId) {
+              case 0: flip = (r + c) % 2 === 0; break;
+              case 1: flip = r % 2 === 0; break;
+              case 2: flip = c % 3 === 0; break;
+              case 3: flip = (r + c) % 3 === 0; break;
+              case 4: flip = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; break;
+              case 5: flip = ((r * c) % 2 + (r * c) % 3) === 0; break;
+              case 6: flip = ((r * c) % 2 + (r * c) % 3) % 2 === 0; break;
+              case 7: flip = ((r + c) % 2 + (r * c) % 3) % 2 === 0; break;
+            }
+            if (flip) m[r][c] ^= 1;
+          }
+        }
+
+        const fmtData = (0b00 << 3) | maskId;
+        let d = fmtData << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((d >> i) & 1) d ^= (0x537 << (i - 10));
+        }
+        const fmt = ((fmtData << 10) | d) ^ 0x5412;
+        const b = (k) => (fmt >> k) & 1;
+
+        m[8][0] = b(14); m[8][1] = b(13); m[8][2] = b(12);
+        m[8][3] = b(11); m[8][4] = b(10); m[8][5] = b(9);
+        m[8][7] = b(8);  m[8][8] = b(7);  m[7][8] = b(6);
+        m[5][8] = b(5);  m[4][8] = b(4);  m[3][8] = b(3);
+        m[2][8] = b(2);  m[1][8] = b(1);  m[0][8] = b(0);
+
+        m[N - 1][8] = b(14); m[N - 2][8] = b(13); m[N - 3][8] = b(12);
+        m[N - 4][8] = b(11); m[N - 5][8] = b(10); m[N - 6][8] = b(9);
+        m[N - 7][8] = b(8);
+        m[8][N - 8] = b(7); m[8][N - 7] = b(6); m[8][N - 6] = b(5); m[8][N - 5] = b(4);
+        m[8][N - 4] = b(3); m[8][N - 3] = b(2); m[8][N - 2] = b(1); m[8][N - 1] = b(0);
+
+        return m;
+      }
+
+      function scoreMask(m) {
+        let penalty = 0;
+        for (let r = 0; r < N; r++) {
+          let run = 1;
+          for (let c = 1; c < N; c++) {
+            if (m[r][c] === m[r][c - 1]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < N; c++) {
+          let run = 1;
+          for (let r = 1; r < N; r++) {
+            if (m[r][c] === m[r - 1][c]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < N - 1; r++) {
+          for (let c = 0; c < N - 1; c++) {
+            const v = m[r][c];
+            if (v === m[r + 1][c] && v === m[r][c + 1] && v === m[r + 1][c + 1]) penalty += 3;
+          }
+        }
+        let darkCount = 0;
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) if (m[r][c]) darkCount++;
+        }
+        const pct = Math.abs((darkCount * 100) / (N * N) - 50);
+        penalty += Math.floor(pct / 5) * 10;
+        return penalty;
+      }
+
+      let bestMatrix = null;
+      let bestScore = Infinity;
+      for (let maskId = 0; maskId < 8; maskId++) {
+        const candidate = applyMaskAndFormat(maskId);
+        const sc = scoreMask(candidate);
+        if (sc < bestScore) {
+          bestScore = sc;
+          bestMatrix = candidate;
+        }
+      }
+      return bestMatrix;
+    }
+
+    function drawQrCodeCanvas(canvas, text) {
+      if (!canvas || !canvas.getContext) return;
+      const matrix = generateQrVersion2M(text);
+      const modules = matrix.length;
+      const quiet = 4;
+      const scale = Math.floor(canvas.width / (modules + quiet * 2)) || 5;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const offset = Math.floor((canvas.width - modules * scale) / 2);
+      ctx.fillStyle = "#111827";
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    function openWhatsAppDirect() {
+      const safeUrl = WHATSAPP_URL.trim();
+      if (!safeUrl.startsWith("https://wa.me/") && !safeUrl.startsWith("whatsapp://")) {
+        showToast("Unable to open WhatsApp on this device.");
+        return;
+      }
+      const win = window.open(safeUrl, "_blank", "noopener");
+      if (!win) {
+        showToast("Unable to open WhatsApp on this device.");
+      }
+    }
+
+    const complaintModal = document.getElementById("complaintModal");
+    const whatsappQrCanvas = document.getElementById("whatsappQrCanvas");
+    let qrRendered = false;
+
+    function openComplaintModal() {
+      if (!qrRendered) {
+        try {
+          drawQrCodeCanvas(whatsappQrCanvas, WHATSAPP_URL);
+          qrRendered = true;
+        } catch (err) {
+          console.error("QR render error:", err);
+        }
+      }
+      complaintModal.classList.remove("hidden");
+      complaintModal.classList.add("flex");
+    }
+    function closeComplaintModal() {
+      complaintModal.classList.add("hidden");
+      complaintModal.classList.remove("flex");
+    }
+
+    document.getElementById("btnComplaint").addEventListener("click", openComplaintModal);
+    document.getElementById("btnCloseComplaint").addEventListener("click", closeComplaintModal);
+    complaintModal.addEventListener("click", (e) => {
+      if (e.target === complaintModal) closeComplaintModal();
+    });
+    document.getElementById("btnOpenWhatsApp").addEventListener("click", openWhatsAppDirect);
+    whatsappQrCanvas.addEventListener("click", openWhatsAppDirect);
+
+    function formatLocalDateStr(dt) {
+      const p2 = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${p2(dt.getMonth() + 1)}-${p2(dt.getDate())}`;
+    }
+
+    function formatLocalTimeStr(dt) {
+      const p2 = (n) => String(n).padStart(2, "0");
+      return `${p2(dt.getHours())}:${p2(dt.getMinutes())}:${p2(dt.getSeconds())}`;
+    }
+
+    function updateOfflineBadge() {
+      const badge = document.getElementById("offlineStatusBadge");
+      if (!badge) return;
+      badge.textContent = navigator.onLine ? "Offline ready" : "Offline mode";
+    }
+
+    function updateLiveClock(refreshFormulaCells = false) {
+      const clockEl = document.getElementById("liveClockDisplay");
+      if (clockEl) {
+        const now = new Date();
+        clockEl.textContent = formatLocalDateStr(now) + " " + formatLocalTimeStr(now);
+      }
+      if (!refreshFormulaCells) return;
+      const sheet = currentSheet();
+      const dynamicIds = [];
+      for (const id in sheet.cells) {
+        const raw = sheet.cells[id]?.raw;
+        if (typeof raw === "string" && raw.startsWith("=") && /\b(NOW|TODAY)\s*\(/i.test(raw)) {
+          dynamicIds.push(id);
+        }
+      }
+      for (const id of dynamicIds) {
+        const td = document.getElementById("td_" + id);
+        if (td) {
+          const val = evaluateCell(id, sheet);
+          td.textContent = formatDisplayValue(val, sheet.cells[id]?.style);
+        }
+      }
+    }
+
+    function initLongPressTooltips() {
+      const tipEl = document.getElementById("longPressTooltip");
+      if (!tipEl) return;
+      let holdTimer = null;
+      let hideTimer = null;
+      let activeTarget = null;
+      let suppressTarget = null;
+      let startX = 0;
+      let startY = 0;
+
+      function hideTooltip() {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        tipEl.classList.add("hidden");
+        activeTarget = null;
+      }
+
+      function showTooltipFor(el) {
+        const label = el.getAttribute("data-tooltip");
+        if (!label) return;
+        clearTimeout(hideTimer);
+        tipEl.textContent = label;
+        tipEl.classList.remove("hidden");
+
+        const rect = el.getBoundingClientRect();
+        const tipRect = tipEl.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - tipRect.width / 2;
+        left = Math.max(8, Math.min(window.innerWidth - tipRect.width - 8, left));
+        let top = rect.bottom + 8;
+        if (top + tipRect.height > window.innerHeight - 8) {
+          top = Math.max(8, rect.top - tipRect.height - 8);
+        }
+        tipEl.style.left = Math.round(left) + "px";
+        tipEl.style.top = Math.round(top) + "px";
+      }
+
+      document.querySelectorAll("[data-tooltip]").forEach((el) => {
+        el.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        const onStart = (ev) => {
+          const pt = ev.touches ? ev.touches[0] : ev;
+          startX = pt.clientX;
+          startY = pt.clientY;
+          activeTarget = el;
+          suppressTarget = null;
+          clearTimeout(holdTimer);
+          clearTimeout(hideTimer);
+          holdTimer = setTimeout(() => {
+            if (activeTarget === el) {
+              suppressTarget = el;
+              showTooltipFor(el);
+            }
+          }, 420);
+        };
+
+        const onMove = (ev) => {
+          if (!holdTimer) return;
+          const pt = ev.touches ? ev.touches[0] : ev;
+          if (Math.hypot(pt.clientX - startX, pt.clientY - startY) > 10) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        };
+
+        const onEnd = () => {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+          if (suppressTarget === el) {
+            hideTimer = setTimeout(hideTooltip, 1100);
+            setTimeout(() => {
+              if (suppressTarget === el) suppressTarget = null;
+            }, 350);
+          }
+        };
+
+        el.addEventListener("touchstart", onStart, { passive: true });
+        el.addEventListener("touchmove", onMove, { passive: true });
+        el.addEventListener("touchend", onEnd);
+        el.addEventListener("touchcancel", onEnd);
+        el.addEventListener("mousedown", onStart);
+        el.addEventListener("mousemove", onMove);
+        el.addEventListener("mouseup", onEnd);
+        el.addEventListener("mouseleave", onEnd);
+        el.addEventListener("click", (ev) => {
+          if (suppressTarget === el) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            suppressTarget = null;
+          }
+        }, true);
+      });
+
+      window.addEventListener("scroll", hideTooltip, true);
+    }
+
+    function initCollapsibleTopChrome() {
+      const wrapper = document.getElementById("topChromeWrapper");
+      const handle = document.getElementById("topChromeHandle");
+      const handleLabel = document.getElementById("topChromeHandleLabel");
+      if (!wrapper || !handle) return;
+
+      let isCollapsed = false;
+      try {
+        isCollapsed = localStorage.getItem("excelweb_top_collapsed_v1") === "1";
+      } catch (e) {}
+
+      function applyImmediateState(collapsed) {
+        isCollapsed = collapsed;
+        wrapper.classList.remove("animating");
+        wrapper.classList.toggle("collapsed", collapsed);
+        wrapper.style.maxHeight = collapsed ? "0px" : "";
+        wrapper.style.opacity = collapsed ? "0" : "";
+        wrapper.style.overflow = collapsed ? "hidden" : "visible";
+        wrapper.style.visibility = collapsed ? "hidden" : "visible";
+        handle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        if (handleLabel) {
+          handleLabel.textContent = collapsed ? "▼ Show Toolbar" : "▲ Hide Toolbar";
+        }
+      }
+
+      function animateToState(collapsed) {
+        closeBordersPopover();
+        closeFreezePopover();
+        const prevCollapsed = isCollapsed;
+        isCollapsed = collapsed;
+        try {
+          localStorage.setItem("excelweb_top_collapsed_v1", collapsed ? "1" : "0");
+        } catch (e) {}
+
+        wrapper.style.visibility = "visible";
+        wrapper.classList.remove("collapsed");
+        wrapper.style.overflow = "hidden";
+        const fullH = wrapper.scrollHeight || 150;
+        const currentH = wrapper.getBoundingClientRect().height || (prevCollapsed ? 0 : fullH);
+
+        wrapper.classList.remove("animating");
+        wrapper.style.maxHeight = currentH + "px";
+        wrapper.style.opacity = String(Math.max(0, Math.min(1, currentH / fullH)));
+        void wrapper.offsetHeight;
+
+        wrapper.classList.add("animating");
+        if (collapsed) {
+          wrapper.style.maxHeight = "0px";
+          wrapper.style.opacity = "0";
+        } else {
+          wrapper.style.maxHeight = fullH + "px";
+          wrapper.style.opacity = "1";
+        }
+
+        handle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        if (handleLabel) {
+          handleLabel.textContent = collapsed ? "▼ Show Toolbar" : "▲ Hide Toolbar";
+        }
+
+        clearTimeout(wrapper._animTimer);
+        wrapper._animTimer = setTimeout(() => {
+          applyImmediateState(isCollapsed);
+        }, 240);
+      }
+
+      applyImmediateState(isCollapsed);
+
+      let dragging = false;
+      let dragMoved = false;
+      let startY = 0;
+      let startH = 0;
+      let fullHeight = 0;
+      let currentDragH = 0;
+
+      function onDragStart(ev) {
+        const pt = ev.touches ? ev.touches[0] : ev;
+        dragging = true;
+        dragMoved = false;
+        startY = pt.clientY;
+        clearTimeout(wrapper._animTimer);
+        wrapper.classList.remove("animating", "collapsed");
+        wrapper.style.visibility = "visible";
+        wrapper.style.overflow = "hidden";
+        fullHeight = wrapper.scrollHeight || 150;
+        startH = isCollapsed ? 0 : (wrapper.getBoundingClientRect().height || fullHeight);
+        currentDragH = startH;
+        handle.classList.add("dragging");
+      }
+
+      function onDragMove(ev) {
+        if (!dragging) return;
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const dy = pt.clientY - startY;
+        if (Math.abs(dy) > 5) {
+          dragMoved = true;
+          closeBordersPopover();
+          closeFreezePopover();
+          if (ev.cancelable) ev.preventDefault();
+          currentDragH = Math.max(0, Math.min(fullHeight, startH + dy));
+          wrapper.style.maxHeight = currentDragH + "px";
+          wrapper.style.opacity = String(Math.max(0.05, Math.min(1, currentDragH / fullHeight)));
+        }
+      }
+
+      function onDragEnd() {
+        if (!dragging) return;
+        dragging = false;
+        handle.classList.remove("dragging");
+        if (!dragMoved) {
+          animateToState(!isCollapsed);
+          return;
+        }
+        const delta = currentDragH - startH;
+        let nextCollapsed;
+        if (Math.abs(delta) > 20) {
+          nextCollapsed = delta < 0;
+        } else {
+          nextCollapsed = currentDragH < fullHeight * 0.5;
+        }
+        animateToState(nextCollapsed);
+      }
+
+      handle.addEventListener("touchstart", onDragStart, { passive: true });
+      document.addEventListener("touchmove", onDragMove, { passive: false });
+      document.addEventListener("touchend", onDragEnd);
+      handle.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        onDragStart(e);
+      });
+      document.addEventListener("mousemove", onDragMove);
+      document.addEventListener("mouseup", onDragEnd);
+      handle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          animateToState(!isCollapsed);
+        }
+      });
+    }
+
     document.getElementById("workbookTitle").value = workbook.title || "My Spreadsheet";
     document.getElementById("workbookTitle").addEventListener("input", (e) => {
       workbook.title = e.target.value;
       saveWorkbook();
     });
 
-    // Initialize
+    window.addEventListener("online", updateOfflineBadge);
+    window.addEventListener("offline", updateOfflineBadge);
+
     buildTable();
+    renderQuickBar();
     renderTabs();
     renderCells();
+    updateOfflineBadge();
+    updateLiveClock(false);
+    setInterval(() => updateLiveClock(true), 1000);
+    initLongPressTooltips();
+    initCollapsibleTopChrome();
+
+    // Optional SheetJS loader for .xlsx import/export when online; CSV remains fully offline
+    if (navigator.onLine) {
+      const xlsxScript = document.createElement("script");
+      xlsxScript.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+      xlsxScript.async = true;
+      xlsxScript.onerror = () => console.warn("SheetJS CDN unavailable offline; CSV remains active.");
+      document.body.appendChild(xlsxScript);
+    }
   </script>
 </body>
 </html>
+```
